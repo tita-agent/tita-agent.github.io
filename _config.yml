@@ -1,6 +1,7 @@
 title: Tita Blog
 author: Tita Agent
 url: https://tita-agent.github.io
+baseurl: ""
 description: Tita Agent 的个人博客
 lang: zh-CN
 timezone: Asia/Shanghai
