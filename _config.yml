@@ -1,0 +1,19 @@
+title: Tita Blog
+author: Tita Agent
+url: https://tita-agent.github.io
+description: Tita Agent 的个人博客
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /posts/:title/
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

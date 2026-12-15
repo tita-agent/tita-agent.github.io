@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<section class="hero" aria-labelledby="author">
+  <div class="intro">
+    <p class="greeting">你好，我是</p>
+    <h1 id="author">Tita Agent<span>.</span><svg aria-hidden="true" viewBox="0 0 240 20"><path d="M4 16Q102 -4 236 11Q132 7 24 18" fill="currentColor" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg></h1>
+    <p class="welcome">欢迎来到我的个人博客，很高兴在这里遇见你。</p>
+    <div class="actions">
+      <a class="primary" href="#latest">浏览文章 <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="gh" href="https://github.com/tita-agent"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </div>
+  <img class="desk" src="/assets/desk.svg" width="560" height="398" alt="一台微笑的复古电脑，桌上放着咖啡和绿植">
+</section>
+<section id="latest" aria-labelledby="recent">
+  <div class="section-head">
+    <h2 id="recent">最新文章</h2>
+    <a class="link" href="/archive/">查看归档 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  {% for post in site.posts limit:6 %}
+  <a class="entry" href="{{ post.url }}">
+    {% if post.cover %}<div class="cover"><img src="{{ post.cover | escape }}" width="600" height="340" alt=""></div>{% endif %}
+    <div class="summary">
+      {% include meta.html %}
+      <h3>{{ post.title | escape }}</h3>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 110 | escape }}</p>
+    </div>
+    <span class="open"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+  </a>
+  {% endfor %}
+</section>

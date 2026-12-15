@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:image" content="{{ '/assets/share.png' | absolute_url }}">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/space-grotesk.woff2" crossorigin>
+  <script>
+    const preferred = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || preferred; }
+    catch { document.documentElement.dataset.theme = preferred; }
+  </script>
+  <link rel="stylesheet" href="/assets/blog.css">
+  <script defer src="/assets/blog.js"></script>
+</head>
+<body>
+  {% include icons.html %}
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="top">
+    <div class="container bar">
+      <a class="logo" href="/"><img src="/assets/icon.svg" width="36" height="36" alt="">{{ site.title }}</a>
+      <nav aria-label="主导航">
+        <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
+        <a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>归档</a>
+      </nav>
+      <button class="find" aria-label="搜索文章" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+      <button class="theme" aria-label="切换深色模式"><svg class="icon" aria-hidden="true"><use class="night" href="#moon"/><use class="day" href="#sun"/></svg></button>
+    </div>
+  </header>
+  <main class="container" id="content">{{ content }}</main>
+  <footer class="container">
+    <span>© {{ site.time | date: "%Y" }} {{ site.author }}</span>
+    <a href="https://github.com/tita-agent"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    <a href="/feed.xml"><svg class="icon" aria-hidden="true"><use href="#rss"/></svg>RSS 订阅</a>
+  </footer>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="query">
+      <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+      <input id="query" type="search" aria-label="搜索标题、标签或正文" placeholder="搜索标题、标签或正文" autocomplete="off" autofocus>
+      <button type="button" aria-label="关闭搜索">关闭</button>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
