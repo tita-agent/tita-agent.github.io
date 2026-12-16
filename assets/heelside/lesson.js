@@ -3,17 +3,23 @@ const player = document.querySelector('.player');
 const canvas = byId('ride');
 const movie = byId('film');
 const features = document.querySelectorAll('.controls');
+const schools = byId('schools');
+const basic = byId('basic');
+const modes = byId('lessonModes');
+const hint = byId('lessonHint');
+const frame = schools?.querySelector('iframe');
+let foot = 1;
+let basicReady;
 
 function useFilm() {
   features.forEach(el => { el.hidden = true; });
-  byId('mirror').hidden = true;
   document.querySelectorAll('.watch-step').forEach(link => link.remove());
   canvas.hidden = true;
   movie.hidden = false;
   byId('usage').textContent = '视频为左脚在前示范。下方有动作分解。';
 }
 
-async function init() {
+async function initBasic() {
   const { createScene } = await import('./scene.js');
   const { phases, angle } = await import('./rider.js');
   const scene = await createScene(canvas);
@@ -47,7 +53,7 @@ async function init() {
   let dirty = true;
   let active = true;
   let view = 'follow';
-  let foot = 1;
+  scene.setFoot(foot);
   let moved = false;
 
   function icon(button, name, title) {
@@ -144,37 +150,10 @@ async function init() {
     };
   });
   document.querySelectorAll('[data-foot]').forEach(button => {
-    button.onclick = () => {
-      choose('[data-foot]', button);
-      foot = Number(button.dataset.foot);
+    button.addEventListener('click', () => {
       scene.setFoot(foot);
-      const left = foot === 1;
-      byId('leftRole').textContent = left ? '前脚' : '后脚';
-      byId('rightRole').textContent = left ? '后脚' : '前脚';
-      byId('leftAngle').textContent = '左脚 ' + (left ? '+15°' : '−12°');
-      byId('rightAngle').textContent = '右脚 ' + (left ? '−12°' : '+15°');
-      byId('leftBinding').setAttribute('transform', left ? 'rotate(-15)' : 'rotate(-12)');
-      byId('rightBinding').setAttribute('transform', left ? 'rotate(12)' : 'rotate(15)');
-      byId('bindingAngles').setAttribute('d', left ? 'M204 53l-18 4.5M436 53l14 3' : 'M204 53l-14 3M436 53l18 4.5');
-      byId('stanceLabel').textContent = left ? '左脚在前，板头朝左' : '右脚在前，板头朝右';
       resetCamera();
-    };
-  });
-  const mirror = byId('mirror');
-  mirror.hidden = false;
-  mirror.onclick = () => document.querySelector('[data-foot="' + -foot + '"]').click();
-  document.querySelectorAll('.lesson-text h3').forEach((heading, i) => {
-    const link = document.createElement('button');
-    link.className = 'watch-step';
-    link.setAttribute('aria-label', '看动作 ' + heading.textContent);
-    link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>看动作';
-    link.onclick = () => {
-      document.querySelector('[data-view="' + ['follow','nose','heel','above'][i] + '"]').click();
-      steps[i].click();
-      player.scrollIntoView({block:'center', behavior:motion.matches ? 'instant' : 'smooth'});
-      playback.focus({preventScroll:true});
-    };
-    heading.prepend(link);
+    });
   });
   steps.forEach((button, i) => {
     button.onclick = () => seek([.085, .35, .56, .86][i]);
@@ -279,10 +258,145 @@ async function init() {
   });
   resize();
   update();
-  play(playing);
+  play(playing && !basic?.hidden);
 }
 
-init().catch(error => {
-  console.warn('3D 演示不可用，已切换到视频。', error);
-  useFilm();
+// The diagram also works before the introductory renderer is requested.
+const feet = document.querySelectorAll('[data-foot]');
+feet.forEach(button => {
+  button.onclick = () => {
+    feet.forEach(option => option.setAttribute('aria-pressed', option === button));
+    foot = Number(button.dataset.foot);
+    const left = foot === 1;
+    byId('leftRole').textContent = left ? '前脚' : '后脚';
+    byId('rightRole').textContent = left ? '后脚' : '前脚';
+    byId('leftAngle').textContent = '左脚 ' + (left ? '+15°' : '−12°');
+    byId('rightAngle').textContent = '右脚 ' + (left ? '−12°' : '+15°');
+    byId('leftBinding').setAttribute('transform', left ? 'rotate(-15)' : 'rotate(-12)');
+    byId('rightBinding').setAttribute('transform', left ? 'rotate(12)' : 'rotate(15)');
+    byId('bindingAngles').setAttribute('d', left ? 'M204 53l-18 4.5M436 53l14 3' : 'M204 53l-14 3M436 53l18 4.5');
+    byId('stanceLabel').textContent = left ? '左脚在前，板头朝左' : '右脚在前，板头朝右';
+  };
 });
+byId('mirror').hidden = false;
+byId('mirror').onclick = () => document.querySelector('[data-foot="' + -foot + '"]').click();
+
+function showLesson(compare) {
+  if (frame) {
+    schools.hidden = !compare;
+    basic.hidden = compare;
+    for (const button of modes.children) {
+      button.setAttribute('aria-pressed', button.getAttribute('aria-controls') === (compare ? 'schools' : 'basic'));
+    }
+    hint.textContent = compare ? '静音字幕版 · 点组名可放大' : '';
+    if (compare) {
+      movie.pause();
+      if (byId('playback').getAttribute('aria-label') === '暂停') byId('playback').click();
+      return;
+    }
+    frame.contentDocument?.querySelector('button[aria-label="暂停"]')?.click();
+  }
+  basicReady ??= initBasic().catch(error => {
+    console.warn('单弯演示不可用，已切换到视频。', error);
+    useFilm();
+  });
+  return basicReady;
+}
+
+document.querySelectorAll('.lesson-text h3').forEach((heading, i) => {
+  const view = ['follow','nose','heel','above'][i];
+  if (!view) return;
+  const link = document.createElement('button');
+  link.className = 'watch-step';
+  link.setAttribute('aria-label', '看动作 ' + heading.textContent);
+  link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#play"/></svg>看动作';
+  link.onclick = async () => {
+    const ready = showLesson(false);
+    player.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    await ready;
+    if (basic?.hidden || canvas.hidden) return;
+    document.querySelector('[data-view="' + view + '"]').click();
+    document.querySelector('[data-step="' + i + '"]').click();
+    byId('playback').focus({preventScroll:true});
+  };
+  heading.prepend(link);
+});
+
+function loadSchools() {
+  schools.setAttribute('aria-busy', 'true');
+  modes.hidden = false;
+  for (const button of modes.children) {
+    button.onclick = () => showLesson(button.getAttribute('aria-controls') === 'schools');
+  }
+  showLesson(true);
+  const fallback = () => {
+    clearTimeout(timeout);
+    modes.hidden = true;
+    showLesson(false);
+    frame.remove();
+    hint.textContent = '五组对照需要 WebGL 2 和浏览器解压支持。当前显示单弯入门。';
+  };
+  const timeout = setTimeout(fallback, 30000);
+  frame.onload = () => {
+    const doc = frame.contentDocument;
+    if (!doc?.getElementById('app')) return fallback();
+    // Keep the downloadable file intact. Size the embed to the active lesson,
+    // independent of the iframe's viewport height and the viewer's full screen.
+    const style = doc.createElement('style');
+    style.textContent = `
+      #app header .brand {display:none}
+      #app header {height:auto;padding:10px 0;gap:8px;flex-wrap:wrap}
+      #app header nav {position:static;transform:none}
+      #app header .settings {margin-left:auto}
+      #app main, #app #bioGrid, #app #exGrid {min-height:0}
+      #runDesk[data-lanes="5"]:not(:fullscreen):not(.enlarge) .runWindow {height:clamp(175px,17vw,290px)}
+      #creditLine {padding-block:0 14px}
+      @media(min-width:901px) {
+        #app header nav {width:auto;order:0;flex:0 1 auto}
+        #app header nav button {padding-inline:clamp(5px,.65vw,12px)}
+        #runHead {margin:0 0 10px}
+        #runBar,.runInfo,#runPlayback {padding-block:7px}
+        .runName {min-height:37px;padding-block:6px}
+        #runDesk:not([data-lanes="5"]):not(:fullscreen):not(.enlarge) .runWindow {min-height:clamp(320px,31vw,620px)}
+      }
+      @media(max-width:700px) {
+        #runDesk[data-lanes="5"]:not(:fullscreen):not(.enlarge) .runWindow {height:32vw}
+        #app header .settings {margin:0;width:100%;gap:7px}
+        #app header #help {margin-left:auto}
+        #runHead {display:flex;gap:4px;justify-content:space-between}
+        #runHead h2 {margin-right:auto;font-size:clamp(13px,3.8vw,17px)}
+        #runHead #runLayout {order:1;flex:1;min-width:68%}
+        #runHead #oneTurn {order:2}
+        #runHead #guideRefs,#runHead #show5,#runHead #chooseSchool {font-size:clamp(10px,2.9vw,12px);padding:6px 4px}
+        #runHead #guideRefs i {display:none}
+        #runDesk:not([data-lanes="1"]) #runProfile {width:auto;order:-1}
+        #runDesk #runBar {gap:5px 3px}
+        #runBar>button {padding:4px}
+        #runLayers button {padding-inline:clamp(4px,1.65vw,9px)}
+        #runDesk[data-lanes="1"] #runProfile {order:-2}
+      }
+      @media(max-width:365px) {
+        #runBar>button {padding:3px}
+        #runBar #runLayers button {padding-inline:4px}
+        #runHead h2 {flex-basis:100%}
+      }`;
+    doc.head.append(style);
+    function check() {
+      if (!frame.isConnected) return;
+      if (frame.contentWindow.fail) return fallback();
+      if (!frame.contentWindow.ready) return setTimeout(check, 70);
+      clearTimeout(timeout);
+      const resize = new ResizeObserver(() => {
+        if (schools.hidden || doc.fullscreenElement || doc.querySelector('.enlarge,.expanded')) return;
+        frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + 'px';
+      });
+      resize.observe(doc.body);
+      schools.removeAttribute('aria-busy');
+    }
+    check();
+  };
+  frame.src = byId('openSchools').href;
+}
+
+if (frame && 'DecompressionStream' in window && 'ResizeObserver' in window) loadSchools();
+else showLesson(false);
