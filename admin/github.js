@@ -1,0 +1,137 @@
+// Credentials are held only by this module. Requests never follow redirects.
+const root = 'https://api.github.com';
+const repo = '/repos/tita-agent/tita-agent.github.io';
+const branch = 'main';
+const postFile = /^_posts\/(\d{4}-\d{2}-\d{2})-([^/\\?#\x00-\x1f]+)\.md$/;
+const assetFile = /^assets\/uploads\/[a-f\d-]{36}\.(jpg|png|webp|gif)$/;
+let key = '';
+
+export const connected = () => Boolean(key);
+export function disconnect() { key = ''; }
+
+async function request(path, {method = 'GET', data, token = key} = {}) {
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (data) headers['Content-Type'] = 'application/json';
+  let response;
+  try {
+    response = await fetch(root + path, {
+      headers, method, credentials: 'omit', cache: 'no-store', redirect: 'error',
+      referrerPolicy: 'no-referrer', body: data ? JSON.stringify(data) : undefined,
+      signal: AbortSignal.timeout(30000)
+    });
+  } catch {
+    throw new Error('无法连接 GitHub。请检查网络，重新提交前先确认仓库版本。');
+  }
+  if (!response.ok) {
+    const status = response.status;
+    if (status === 401 && token === key) disconnect();
+    if (response.headers.get('X-RateLimit-Remaining') === '0') throw new Error('GitHub 请求次数已用完，请稍后再试。');
+    if (status === 401) throw new Error('GitHub 连接失效，请检查令牌或重新连接。');
+    if (status === 403) throw new Error('GitHub 拒绝了操作，请检查该仓库的 Contents 读写权限。');
+    if (status === 404) throw new Error('未找到文章或仓库，请刷新列表并检查授权范围。');
+    if (status === 409 || status === 422) throw new Error('提交未完成。请检查分支权限及文章是否已被其他人更新。');
+    throw new Error('GitHub 操作失败（' + status + '），请稍后再试。');
+  }
+  return response.json();
+}
+
+export async function connect(token) {
+  if (!/^github_pat_[A-Za-z0-9_]+$/.test(token)) throw new Error('请使用 GitHub 细粒度个人访问令牌。');
+  const [user, project] = await Promise.all([request('/user', {token}), request(repo, {token})]);
+  if (project.permissions?.push !== true) throw new Error('当前账号没有此博客的写入权限。');
+  key = token;
+  return user.login;
+}
+
+function fileParts(path) {
+  const match = postFile.exec(path);
+  if (!match || match[2] === '..' || match[2] === '.') throw new Error('文章文件名无效。');
+  return {date:match[1], slug:match[2]};
+}
+
+export async function readPost(path) {
+  const fields = fileParts(path);
+  const file = await request(repo + '/contents/_posts/' + encodeURIComponent(path.slice(7)) + '?ref=' + branch);
+  if (file.encoding !== 'base64' || !file.content || file.path !== path) throw new Error('无法读取文章源文件。');
+  const bytes = Uint8Array.from(atob(file.content), char => char.charCodeAt(0));
+  return { ...fields, path, sha:file.sha, text:new TextDecoder('utf-8',{fatal:true}).decode(bytes) };
+}
+
+// Calculate the Git blob id from the exact UTF-8 bytes of the deployed copy.
+// If Jekyll expanded other Liquid, its hash won't match and commit() will stop.
+export async function deployedPost({path, source}) {
+  const bytes = new TextEncoder().encode(source);
+  const raw = new TextEncoder().encode('blob ' + bytes.length + '\0' + source);
+  const hash = await crypto.subtle.digest('SHA-1', raw);
+  const sha = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+  return { ...fileParts(path), path, sha, text:source };
+}
+
+// Pin reads to a single head commit. Unrelated edits already on main are retained.
+async function snapshot() {
+  const head = await request(repo + '/commits/' + branch);
+  const parent = head.sha;
+  const tree = await request(repo + '/git/trees/' + head.commit.tree.sha + '?recursive=1');
+  if (tree.truncated) throw new Error('仓库目录不完整。为保护现有文章，已停止操作。');
+  const entries = new Map(tree.tree.filter(item => item.type === 'blob').map(item => [item.path, item.sha]));
+  return { parent, tree:tree.sha, entries };
+}
+
+export async function listFiles() {
+  const {entries} = await snapshot();
+  return [...entries.keys()].filter(path => postFile.test(path)).map(path => ({path, ...fileParts(path)}));
+}
+
+async function upload(path, blob) {
+  const filename = path.slice(1);
+  if (!assetFile.test(filename)) throw new Error('图片路径有误，请重新选择图片。');
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = '';
+  for (let start=0; start<bytes.length; start+=8192) {
+    binary += String.fromCharCode(...bytes.subarray(start, start + 8192));
+  }
+  const result = await request(repo + '/git/blobs', {
+    method:'POST', data:{content:btoa(binary), encoding:'base64'}
+  });
+  return {path:filename, mode:'100644', type:'blob', sha:result.sha};
+}
+
+// One tree + one fast-forward update publishes an article and its media together.
+// A changed post or a concurrent branch update must never be overwritten.
+export async function commit({path, sha, text, images = []}) {
+  if (!connected()) throw new Error('请先连接 GitHub。');
+  const {slug} = fileParts(path);
+  const remove = text === null;
+  const base = await snapshot();
+  if (sha) {
+    if (base.entries.get(path) !== sha) throw new Error('远端文章已更改或移除。请先导出本机草稿，再读取新版合并。');
+  } else {
+    if (remove) throw new Error('不能删除没有版本信息的文章。');
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('请使用小写英文、数字和连字符作为网址短名。');
+    for (const name of base.entries.keys()) {
+      if (postFile.exec(name)?.[2].toLowerCase() === slug) throw new Error('这个网址短名已在使用，请更换。');
+    }
+  }
+  const changes = [{path, mode:'100644', type:'blob', ...(remove ? {sha:null} : {content:text})}];
+  if (!remove) {
+    for (const image of images) {
+      if (base.entries.has(image.path.slice(1))) throw new Error('图片已存在，请重新选择图片。');
+      changes.push(await upload(image.path, image.blob));
+    }
+  }
+  const tree = await request(repo + '/git/trees', {
+    method:'POST', data:{base_tree:base.tree, tree:changes}
+  });
+  if (tree.sha === base.tree) throw new Error('文章与线上版本相同，无需再次发布。');
+  const change = await request(repo + '/git/commits', {
+    method:'POST', data:{
+      message: (remove ? '删除文章 ' : sha ? '更新文章 ' : '发布文章 ') + slug,
+      tree:tree.sha, parents:[base.parent]
+    }
+  });
+  await request(repo + '/git/refs/heads/' + branch, {
+    method:'PATCH', data:{sha:change.sha, force:false}
+  });
+  return change.sha;
+}

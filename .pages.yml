@@ -1,0 +1,44 @@
+# Optional hosted editor at app.pagescms.org. GitHub Pages continues to build main.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+  maxsize: 5MB
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: _posts
+    subfolders: false
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: create
+    view:
+      fields: [title, tag, published]
+      primary: title
+      search: [title, tag, description]
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: description, label: 摘要, type: text }
+      - { name: tag, label: 标签, type: string }
+      - name: cover
+        label: 封面路径
+        type: string
+        description: 上传图片后填写站内路径，如 /assets/uploads/cover.webp
+      - { name: layout, label: 布局, type: string, default: post, readonly: true }
+      - name: published
+        label: 发布到博客
+        type: boolean
+        default: true
+        description: 关闭后文章不会出现在博客，但保存的内容在公开仓库中仍可见。
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+settings:
+  content:
+    merge: true

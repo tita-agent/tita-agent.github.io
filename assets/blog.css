@@ -191,6 +191,9 @@ html:has(dialog[open]){overflow:hidden}
   footer{gap:10px}
   footer .icon{width:14px}
 }
+@media(max-width:355px){
+  footer span{flex-basis:100%}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}

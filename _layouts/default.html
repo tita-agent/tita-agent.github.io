@@ -10,7 +10,7 @@
   <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:type" content="{% if page.collection == 'posts' or page.layout == 'post' %}article{% else %}website{% endif %}">
-  <meta property="og:image" content="{% if page.layout == 'heelside' %}{{ page.cover | absolute_url }}{% else %}{{ '/assets/share.png' | absolute_url }}{% endif %}">
+  <meta property="og:image" content="{% if page.layout == 'heelside' %}{{ page.cover | absolute_url | escape }}{% else %}{{ '/assets/share.png' | absolute_url }}{% endif %}">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/space-grotesk.woff2" crossorigin>
@@ -43,6 +43,7 @@
   <main class="container" id="content">{{ content }}</main>
   <footer class="container">
     <span>© {{ site.time | date: "%Y" }} {{ site.author }}</span>
+    <a href="/admin/" rel="nofollow"><svg class="icon" aria-hidden="true"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M9 11l9-9 4 4-9 9-5 1 1-5Z"/></svg>写作</a>
     <a href="https://github.com/tita-agent"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
     <a href="/feed.xml"><svg class="icon" aria-hidden="true"><use href="#rss"/></svg>RSS 订阅</a>
   </footer>

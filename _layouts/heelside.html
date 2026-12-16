@@ -20,7 +20,7 @@ layout: default
     <div>
       {% assign post = page %}
       {% include meta.html %}
-      <h1>{{ page.title }}</h1>
+      <h1>{{ page.title | escape }}</h1>
     </div>
     <div class="stance controls" role="group" aria-label="滑行站姿" hidden>
       <button data-foot="1" aria-pressed="true">左脚在前</button>
@@ -30,7 +30,7 @@ layout: default
 
   <section class="player" aria-label="后刃转弯动作演示">
     <div class="slope">
-      <video id="film" poster="{{ page.cover }}" src="/assets/heelside/turn.mp4" controls playsinline muted loop preload="none" aria-label="左脚在前的后刃刻滑示范，动作说明见下文"></video>
+      <video id="film" poster="{{ page.cover | escape }}" src="/assets/heelside/turn.mp4" controls playsinline muted loop preload="none" aria-label="左脚在前的后刃刻滑示范，动作说明见下文"></video>
       <canvas id="ride" hidden tabindex="0" aria-label="单板滑雪 3D 动画。拖动旋转，双指缩放。空格播放或暂停，左右方向键逐步查看。"></canvas>
       <div class="hud controls" hidden>
         <div class="cameras" role="group" aria-label="镜头视角">

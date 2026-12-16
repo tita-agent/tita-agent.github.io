@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "marked": "18.4.2",
+    "yaml": "2.9.1"
+  }
+}
