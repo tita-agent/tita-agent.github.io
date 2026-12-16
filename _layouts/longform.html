@@ -1,0 +1,91 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="/assets/jepa/reader/reader.css">
+<script defer src="/assets/jepa/reader/reader.js"></script>
+<article class="longform" id="story">
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="story-head">
+    <div class="story-intro">
+      <div class="story-path">
+        <a href="/#latest"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>文章列表</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ page.tag | escape }}</span>
+      </div>
+      <h1>{{ page.title | escape | replace: "JEPA", '<span>JEPA</span>' }}</h1>
+      <p class="standfirst">{{ page.standfirst | escape }}</p>
+      <div class="story-meta">
+        <b><img src="/assets/icon.svg" width="23" height="23" alt="">{{ site.author | escape }}</b>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time>
+        <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>{{ page.content | strip_html | strip | size | plus: 399 | divided_by: 400 | at_least: 1 }} 分钟阅读</span>
+      </div>
+    </div>
+    <div class="story-art">
+      <svg viewBox="90 50 1020 585" role="img" aria-label="{{ page.illustration_alt | escape }}"><use href="{{ page.illustration | escape }}"/></svg>
+    </div>
+  </header>
+
+  <div class="story-grid" id="intro">
+    <aside class="reading-rail" aria-label="文章导航">
+      <div class="contents-label">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h9M8 18h11M3 6h.2M3 12h.2M3 18h.2"/></svg>
+        文章目录
+        <span class="read-percent"></span>
+      </div>
+      <button class="contents-switch" type="button" aria-label="切换文章目录" aria-expanded="false" aria-controls="contents-links">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h9M8 18h11M3 6h.2M3 12h.2M3 18h.2"/></svg>
+        <span>文章目录</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ol id="contents-links" role="list">
+        {% for part in page.outline %}
+        <li><a href="#{{ part[0] | escape }}"><span aria-hidden="true">0{{ forloop.index }}</span>{{ part[1] | escape }}</a></li>
+        {% endfor %}
+      </ol>
+      <div class="reader-tools">
+        <button class="settings-trigger" type="button" aria-haspopup="dialog" aria-label="阅读设置" title="阅读设置"><b aria-hidden="true">Aa</b><span>阅读设置</span></button>
+        <a href="#story" class="jump-top" aria-label="回到顶部" title="回到顶部"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V6m-7 7 7-7 7 7M5 2h14"/></svg></a>
+      </div>
+    </aside>
+    <div class="story-text">
+      <div class="prose">{{ content }}</div>
+      <div class="end">
+        <a class="link" href="/archive/">查看归档 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button id="share">复制文章链接</button>
+      </div>
+    </div>
+  </div>
+  <dialog id="reader-settings" aria-labelledby="reader-settings-title">
+    <form method="dialog">
+      <div class="setting-top">
+        <h2 id="reader-settings-title">阅读设置</h2>
+        <button aria-label="关闭设置" class="close-settings" type="submit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p class="setting-sample">机械臂松开夹爪，黄色方块落在桌上，中心离目标还有 3.5 厘米。算成功吗？</p>
+      <fieldset>
+        <legend>正文字体</legend>
+        <div class="choices">
+          <label><input type="radio" name="type" value="sans" checked><span>黑体</span></label>
+          <label><input type="radio" name="type" value="serif"><span>宋体</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>字号</legend>
+        <div class="choices">
+          <label><input type="radio" name="size" value="small"><span>小</span></label>
+          <label><input type="radio" name="size" value="medium" checked><span>标准</span></label>
+          <label><input type="radio" name="size" value="large"><span>大</span></label>
+          <label><input type="radio" name="size" value="larger"><span>特大</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>行距</legend>
+        <div class="choices">
+          <label><input type="radio" name="spacing" value="tight"><span>紧凑</span></label>
+          <label><input type="radio" name="spacing" value="normal" checked><span>标准</span></label>
+          <label><input type="radio" name="spacing" value="wide"><span>宽松</span></label>
+        </div>
+      </fieldset>
+      <div class="setting-bottom"><button type="reset">恢复默认</button><button type="submit">完成</button></div>
+    </form>
+  </dialog>
+</article>

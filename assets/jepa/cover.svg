@@ -34,6 +34,7 @@
   <path fill="url(#sky)" d="M0 0h1200v680H0z"/>
   <path fill="url(#dots)" d="M0 0H445L0 381ZM1200 0H845l355 347Z"/>
   <path fill="url(#floor)" mask="url(#ground)" d="M0 0h1200v680H0z"/>
+  <g id="arm" fill="none">
   <path d="M134 529q0-69 172-69t175 69q0 57-175 57t-172-57" fill="#4868c6" opacity=".17"/>
   <path d="M466 502 550 460 634 502 550 544Z" fill="#7189cf" opacity=".25"/>
   <g stroke="#19254a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
@@ -95,5 +96,6 @@
       <use href="#star" transform="translate(132 354) scale(.7)" fill="#ffd04a"/>
       <path d="M93 257h19m-9-10v20m867-94h22m-11-11v22M630 121h16m-8-8v16" stroke="#7386d6"/>
     </g>
+  </g>
   </g>
 </svg>
