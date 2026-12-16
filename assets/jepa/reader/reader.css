@@ -1,13 +1,13 @@
 /* The only web fonts here are local, article-specific subsets. */
 @font-face {
   font-family: "Tita Reading";
-  src: url("song-bold.woff2?v=2") format("woff2");
+  src: url("song-bold.woff2?v=3") format("woff2");
   font-display: swap;
   font-weight: 700;
 }
 @font-face {
   font-family: "Tita Reading";
-  src: url("song-regular.woff2?v=2") format("woff2");
+  src: url("song-regular.woff2?v=3") format("woff2");
   font-display: swap;
   font-weight: 400;
 }
@@ -63,7 +63,7 @@
   align-items:center;
   position:relative;
   isolation:isolate;
-  padding-block:48px 50px;
+  padding-block:32px 34px;
   border-bottom:1px solid var(--hairline);
 }
 .story-path,.story-path a,.story-meta,.story-meta span,.story-meta b {
@@ -83,12 +83,6 @@
   text-wrap:balance;
 }
 .story-head h1 span {color:var(--accent); letter-spacing:-.02em}
-.story-head .standfirst {
-  max-width:30em;
-  font:400 17px/1.85 var(--sans);
-  text-wrap:balance;
-  color:var(--body);
-}
 .story-meta {
   margin-top:26px;
   gap:14px;
@@ -177,13 +171,6 @@
   counter-reset:section;
 }
 .longform .prose > p {margin:1.12em 0; text-wrap:pretty}
-.longform .prose > p:first-child {
-  margin-top:-4px;
-  font:700 1.22em/1.75 var(--song);
-  color:var(--deep);
-  letter-spacing:0;
-  text-wrap:balance;
-}
 .longform .prose > :is(p,ul) strong {color:var(--deep); font-weight:700}
 .longform .prose > :is(p,ul) a {
   color:var(--accent);
@@ -202,7 +189,7 @@
   border-top:1px solid var(--hairline);
 }
 .longform .prose > :is(h2,#timeline) {counter-increment:section}
-.longform .prose > h2:first-of-type {margin-top:1.3em; padding-top:0; border-top:0}
+.longform .prose > h2:first-of-type {margin-top:0; padding-top:0; border-top:0}
 .longform .prose :is(h2,h3) > span[id] {scroll-margin-top:var(--offset)}
 .longform .prose h2::before {
   content:counter(section,decimal-leading-zero);
@@ -234,7 +221,7 @@
   top:5px;
 }
 .longform .prose > blockquote p {font:700 1.15em/1.7 Georgia,"Times New Roman","Liberation Serif",var(--song); letter-spacing:0}
-.longform .prose > blockquote + p + p {
+.longform .prose > .finding {
   border-inline-start:3px solid var(--accent);
   background:var(--wash);
   padding:18px 22px;
@@ -248,7 +235,6 @@
 .longform .prose > hr + p {font:400 14px/1.9 var(--sans); color:var(--sub)}
 .longform #timeline {font:400 17px/1.55 var(--ui); letter-spacing:0; margin-block:52px 0}
 .longform #timeline h2 {display:flex; align-items:baseline; gap:10px; scroll-margin-top:calc(var(--offset) + 20px)}
-.longform #jepa-cube {font-family:var(--ui); letter-spacing:0}
 .longform .prose > table {
   width:100%; display:table;
   border-collapse:separate; border-spacing:0;
@@ -338,14 +324,12 @@ html:has(.longform) {scroll-padding-top:0}
 @media (max-width:1120px) {
   .story-grid {grid-template-columns:minmax(0,1fr) 216px; gap:42px}
   .story-intro {padding-right:15px}
-  .story-head .standfirst {font-size:16px}
   .longform .prose > table :is(th,td) {padding:12px 14px}
 }
 @media (max-width:960px) {
   .longform {--offset:74px; margin-bottom:60px}
   .story-head {padding-block:36px; grid-template-columns:58% 42%}
   .story-head h1 {font-size:clamp(27px,3.65vw,35px); margin:14px 0}
-  .story-head .standfirst {font-size:15.5px}
   .story-meta {gap:10px; font-size:12px; margin-top:18px}
   .story-meta time {gap:10px}
   .story-meta b {font-size:14px; gap:6px}
@@ -391,19 +375,17 @@ html:has(.longform) {scroll-padding-top:0}
   .story-intro {padding-right:0}
   .story-path {font-size:13px; gap:11px}
   .story-head h1 {font-size:clamp(25px,7.65vw,36px); line-height:1.4; max-width:14em}
-  .story-head .standfirst {max-width:none; font-size:15px; line-height:1.77; text-wrap:balance}
   .story-art {width:min(70%,300px); margin:17px auto 0}
   .story-art::before,.story-art::after {inset:-9% -20%}
   .story-art::after {background-size:11px 11px}
   .story-text {padding-top:26px}
-  .longform .prose > p:first-child {font-size:1.16em; line-height:1.7}
   .longform .prose > h2:not(:first-of-type) {margin-top:1.85em; padding-top:1.12em}
   .longform .prose > h2 {font-size:1.36em; gap:10px; text-wrap:balance}
   .longform .prose > h3 {font-size:1.12em; line-height:1.6; text-wrap:balance}
   .longform .prose > blockquote {padding-left:32px}
   .longform .prose > blockquote::before {transform:scale(.67); transform-origin:0 0}
   .longform .prose > blockquote p {font-size:1em; text-wrap:balance}
-  .longform .prose > blockquote + p + p {padding:14px 16px}
+  .longform .prose > .finding {padding:14px 16px}
   .longform #timeline {margin-top:34px}
   .longform .prose > table {font-size:15px}
   .longform .prose > table :is(th,td) {padding:12px 9px}
