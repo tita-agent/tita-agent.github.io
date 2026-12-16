@@ -1,13 +1,13 @@
 /* The only web fonts here are local, article-specific subsets. */
 @font-face {
   font-family: "Tita Reading";
-  src: url("song-bold.woff2") format("woff2");
+  src: url("song-bold.woff2?v=2") format("woff2");
   font-display: swap;
   font-weight: 700;
 }
 @font-face {
   font-family: "Tita Reading";
-  src: url("song-regular.woff2") format("woff2");
+  src: url("song-regular.woff2?v=2") format("woff2");
   font-display: swap;
   font-weight: 400;
 }
@@ -174,7 +174,7 @@
   overflow-wrap:break-word;
   line-break:strict;
   color:var(--text);
-  counter-reset:section 2;
+  counter-reset:section;
 }
 .longform .prose > p {margin:1.12em 0; text-wrap:pretty}
 .longform .prose > p:first-child {
@@ -200,9 +200,11 @@
   margin:2.2em 0 .74em;
   padding-top:1.2em;
   border-top:1px solid var(--hairline);
-  counter-increment:section;
 }
-.longform .prose > h2::before {
+.longform .prose > :is(h2,#timeline) {counter-increment:section}
+.longform .prose > h2:first-of-type {margin-top:1.3em; padding-top:0; border-top:0}
+.longform .prose :is(h2,h3) > span[id] {scroll-margin-top:var(--offset)}
+.longform .prose h2::before {
   content:counter(section,decimal-leading-zero);
   font:600 .60em/1 var(--ui); color:var(--accent);
   letter-spacing:.04em;
@@ -245,6 +247,7 @@
 .longform .prose > hr {border:0; border-top:1px solid var(--hairline); margin:2.6em 0 1.3em}
 .longform .prose > hr + p {font:400 14px/1.9 var(--sans); color:var(--sub)}
 .longform #timeline {font:400 17px/1.55 var(--ui); letter-spacing:0; margin-block:52px 0}
+.longform #timeline h2 {display:flex; align-items:baseline; gap:10px; scroll-margin-top:calc(var(--offset) + 20px)}
 .longform #jepa-cube {font-family:var(--ui); letter-spacing:0}
 .longform .prose > table {
   width:100%; display:table;
@@ -394,7 +397,8 @@ html:has(.longform) {scroll-padding-top:0}
   .story-art::after {background-size:11px 11px}
   .story-text {padding-top:26px}
   .longform .prose > p:first-child {font-size:1.16em; line-height:1.7}
-  .longform .prose > h2 {font-size:1.36em; margin-top:1.85em; padding-top:1.12em; gap:10px; text-wrap:balance}
+  .longform .prose > h2:not(:first-of-type) {margin-top:1.85em; padding-top:1.12em}
+  .longform .prose > h2 {font-size:1.36em; gap:10px; text-wrap:balance}
   .longform .prose > h3 {font-size:1.12em; line-height:1.6; text-wrap:balance}
   .longform .prose > blockquote {padding-left:32px}
   .longform .prose > blockquote::before {transform:scale(.67); transform-origin:0 0}
