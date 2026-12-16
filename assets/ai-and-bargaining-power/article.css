@@ -1,0 +1,110 @@
+/* Text-heavy comparisons in this essay need to wrap, including in the reading rail layout. */
+.longform .prose > table :is(td, th) {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.65;
+  padding: .8em .95em;
+  vertical-align:middle;
+}
+.longform .prose > table td:first-child {color:var(--deep);font-weight:550}
+.longform .prose > table th {font-size:.95em}
+.longform .prose > table th:first-child {min-width:6.2em}
+.longform .prose > table tr:has(strong) {color:var(--text);background:transparent;font-weight:400}
+.longform .prose > table tr:has(strong) strong {color:var(--deep);font-weight:600}
+.longform .prose > h3 {margin:2.25em 0 .8em;font-size:1.24em}
+.longform .prose > h4 {margin:1.8em 0 .6em;color:var(--deep);font-size:1.06em;line-height:1.55}
+.longform .prose > h4 + p {margin-top:.65em}
+.longform .prose > ul li {margin-block:.48em}
+.longform .prose > h2:not(:first-of-type) {margin-top:2.6em}
+.longform .prose > :is(h2,h3,h4) {break-after:avoid}
+
+/* Flow diagrams keep the original reading order when styles are unavailable. */
+.pr-flow {
+  --pr-warm:#b4511a;
+  --step:1.75em;
+  --gap:2em;
+  margin:1.65em 0;
+  padding:1.4em;
+  color:var(--deep);
+  background:var(--wash);
+  border:1px solid var(--hairline);
+  border-radius:14px;
+  text-align:center;
+  font:500 .88em/1.55 var(--ui);
+  text-wrap:balance;
+  break-inside:avoid;
+}
+[data-theme=dark] .pr-flow {--pr-warm:#ffb171}
+.pr-cycle, .pr-branches, .pr-steps {display:grid}
+.pr-steps {gap:var(--step)}
+.pr-flow :is(.pr-steps span, .pr-bottom), .pr-cycle span {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:0;
+  padding:.46em .4em;
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:9px;
+}
+.pr-flow .pr-steps > span:first-child, .pr-flow .pr-bottom, .pr-cycle > span:nth-child(3) {
+  color:var(--accent);
+  background:var(--tint);
+  border-color:transparent;
+  font-weight:650;
+}
+.pr-steps > span + span::before, .pr-branches::before, .pr-branches + *::before, .pr-cycle span::after {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  content:"↓";
+  color:var(--accent);
+  font-weight:500;
+  line-height:1;
+  height:var(--step);
+  width:var(--gap);
+  bottom:100%;
+  left:calc(50% - var(--gap) / 2);
+}
+.pr-branches {
+  position:relative;
+  grid-auto-flow:column;
+  grid-auto-columns:1fr;
+  gap:.7em;
+}
+.pr-steps + .pr-branches, .pr-branches + * {margin-top:var(--step);position:relative}
+.pr-branches:first-child::before {content:none}
+.pr-tree > .pr-steps, .pr-tree .pr-bottom, .pr-sequence > .pr-steps {
+  margin-inline:auto;
+  width:min(22em,100%);
+}
+.pr-branches .pr-steps {grid-auto-rows:1fr}
+.pr-civic .pr-branches {gap:.45em}
+.pr-cycle {grid-template-columns:repeat(3,1fr);gap:var(--step) var(--gap)}
+.pr-cycle span:nth-child(-n+2)::after, .pr-cycle span:nth-child(4)::after {
+  bottom:calc(50% - var(--step) / 2);left:100%;content:"→"
+}
+.pr-cycle span:nth-child(3)::after {bottom:auto;top:100%}
+.pr-cycle span:nth-child(4) {grid-column:3}
+.pr-cycle span:nth-child(4)::after {left:auto;right:100%;content:"←";width:calc(100% + 2 * var(--gap) + 4px)}
+.pr-cycle span:nth-child(5) {grid-area:2/1}
+.pr-cycle span:nth-child(5)::after {content:"↑"}
+.pr-chart svg {width:100%;height:auto;display:block}
+.pr-key {display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.5em;margin-bottom:.7em}
+.pr-key span {display:flex;align-items:center;gap:.5em}
+.pr-key span::before {content:"";width:1.8em;border-top:3px solid var(--accent)}
+.pr-key span + span::before {border-top:3px dashed var(--pr-warm)}
+.pr-axis {display:grid;grid-template-columns:repeat(3,1fr);font-size:.92em}
+.pr-chart figcaption {margin-top:.8em;color:var(--sub)}
+@media(max-width:720px) {
+  .story-head h1 {font-size:clamp(20px,6.45vw,36px)}
+  .longform .prose > h3 {font-size:1.14em}
+  .longform .prose > table {font-size:clamp(13px,3.65vw,15px)}
+  .longform .prose > table :is(td,th) {padding:.66em .48em}
+  .longform .prose > table th:first-child {min-width:4.9em}
+  .pr-flow {--gap:1.4em;padding:1.15em .65em;font-size:clamp(13px,3.55vw,16px)}
+  .pr-branches {gap:.36em}
+  .pr-flow .pr-steps span, .pr-cycle span {padding:.4em .23em}
+  .pr-key {gap:.42em 1em;font-size:.9em}
+  .pr-key span::before {width:1.2em}
+}
