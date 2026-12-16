@@ -1,4 +1,5 @@
 import { isMap, parseDocument, marked, purify } from './vendor.js';
+import { currentUser } from './github.js';
 
 // Keep the original YAML document, including custom layouts and unrecognized keys.
 const keys = ['title','description','cover','tag'];
@@ -112,8 +113,11 @@ export function attached(draft) {
 let database;
 async function store(mode, action) {
   if (!database) {
+    // Preserve the existing browser's drafts for the repository owner only.
+    const user = currentUser();
+    const name = user.owner ? 'tita-writing' : 'tita-writing-' + user.id;
     database = await new Promise((resolve,reject) => {
-      const r = indexedDB.open('tita-writing',1);
+      const r = indexedDB.open(name,1);
       r.onupgradeneeded = () => r.result.createObjectStore('drafts',{keyPath:'id'});
       r.onsuccess = () => resolve(r.result);
       r.onerror = () => reject(r.error);

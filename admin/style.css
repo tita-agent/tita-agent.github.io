@@ -32,6 +32,27 @@ button:focus-visible,a:focus-visible {outline-offset:2px}
 #account {max-width:200px}
 #account span {overflow:hidden;text-overflow:ellipsis}
 #account.connected {border-color:var(--line);background:var(--soft);color:var(--ink)}
+#entry {min-height:100svh;display:flex;flex-direction:column}
+.access-page {width:min(460px,92%);margin:auto;padding:44px 0 68px}
+.access-card {padding:34px 36px 30px;text-align:center;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 9px 36px #1024520a,0 2px 5px #16244c05}
+.lock {display:grid;place-items:center;margin:0 auto 17px;background:var(--tint);border-radius:16px;width:54px;height:54px;color:var(--accent)}
+.lock .icon {width:27px;height:27px;stroke-width:1.8}
+#access-title {font-size:27px;letter-spacing:-.025em}
+.permission {font-size:14px;color:var(--body);margin-top:9px}
+#connect {margin-top:27px;text-align:left}
+.access-label,.access-label a {display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600}
+.access-label {justify-content:space-between}
+.access-label a {font-size:13px}
+.access-label .icon {width:15px;height:15px}
+#access {display:block;width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-size:16px;margin:9px 0}
+#access:focus {outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+#access::placeholder {font-size:14px;color:var(--dim)}
+#tokenHint,.external-note {color:var(--dim);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+#tokenHint strong {color:var(--body);font-weight:550}
+#loginError {font-size:14px;margin-top:13px}
+.access-card .button {width:100%;min-height:46px;font-size:15px}
+#connectButton {margin-top:21px}
+.external-note {margin-top:12px}
 #library {padding:60px 0 80px}
 .heading,.filters,.dialog-head,.deskbar {justify-content:space-between}
 h1 {font-size:36px;letter-spacing:-.04em}
@@ -137,6 +158,14 @@ dialog input:read-only {background:var(--soft);color:var(--dim)}
   .tools {gap:0}
 }
 @media(max-width:720px) {
+  .access-page {padding:24px 0}
+  .access-card {padding:28px 21px 24px;border-radius:19px}
+  .lock {width:48px;height:48px;margin-bottom:15px}
+  #access-title {font-size:24px}
+  .permission {font-size:13px}
+  #connect {margin-top:22px}
+  .access-card .button {font-size:14px;padding-inline:9px}
+  .external-note {font-size:12px}
   .mast .wrap {height:64px;gap:14px}
   .section-name,.row a.icon-btn,.row .modify span,.switch button[data-mode=split],#settingsButton .icon,.filters .finder svg+span {display:none}
   .logo {font-size:21px;margin-right:auto;gap:7px}
@@ -193,6 +222,10 @@ dialog input:read-only {background:var(--soft);color:var(--dim)}
   .pair {display:block}
 }
 @media(max-width:355px) {
+  #entry .visit {display:inline-flex}
+  .access-card {padding-inline:15px}
+  .access-label {flex-wrap:wrap}
+  .access-card .button {font-size:13px}
   .visit,.row .modify {display:none}
   .tabs {gap:10px}
   .tools button {font-size:14px}

@@ -5,13 +5,24 @@ const branch = 'main';
 const postFile = /^_posts\/(\d{4}-\d{2}-\d{2})-([^/\\?#\x00-\x1f]+)\.md$/;
 const assetFile = /^assets\/uploads\/[a-f\d-]{36}\.(jpg|png|webp|gif)$/;
 let key = '';
+let account = null;
+export const sessionEvents = new EventTarget();
 
-export const connected = () => Boolean(key);
-export function disconnect() { key = ''; }
+export function currentUser() {
+  if (!account) throw new Error('请先登录写作后台。');
+  return account;
+}
+
+export function disconnect() {
+  key = '';
+  if (!account) return;
+  account = null;
+  sessionEvents.dispatchEvent(new Event('end'));
+}
 
 async function request(path, {method = 'GET', data, token = key} = {}) {
-  const headers = { Accept: 'application/vnd.github+json' };
-  if (token) headers.Authorization = 'Bearer ' + token;
+  if (!token) throw new Error('请先登录写作后台。');
+  const headers = { Accept: 'application/vnd.github+json', Authorization:'Bearer ' + token };
   if (data) headers['Content-Type'] = 'application/json';
   let response;
   try {
@@ -25,7 +36,7 @@ async function request(path, {method = 'GET', data, token = key} = {}) {
   }
   if (!response.ok) {
     const status = response.status;
-    if (status === 401 && token === key) disconnect();
+    if (token === key && (status === 401 || status === 403 || (status === 404 && path === repo))) disconnect();
     if (response.headers.get('X-RateLimit-Remaining') === '0') throw new Error('GitHub 请求次数已用完，请稍后再试。');
     if (status === 401) throw new Error('GitHub 连接失效，请检查令牌或重新连接。');
     if (status === 403) throw new Error('GitHub 拒绝了操作，请检查该仓库的 Contents 读写权限。');
@@ -36,12 +47,25 @@ async function request(path, {method = 'GET', data, token = key} = {}) {
   return response.json();
 }
 
+function canWrite(project) {
+  return project.id === 1497581845 && project.permissions?.push === true;
+}
+
 export async function connect(token) {
+  if (account) throw new Error('切换账号前请先退出登录。');
   if (!/^github_pat_[A-Za-z0-9_]+$/.test(token)) throw new Error('请使用 GitHub 细粒度个人访问令牌。');
-  const [user, project] = await Promise.all([request('/user', {token}), request(repo, {token})]);
-  if (project.permissions?.push !== true) throw new Error('当前账号没有此博客的写入权限。');
+  const user = await request('/user', {token});
+  if (!Number.isSafeInteger(user.id) || !user.login) throw new Error('无法确认 GitHub 身份。');
+  const project = await request(repo, {token});
+  if (!canWrite(project)) throw new Error('该 GitHub 账号没有博客仓库的写入权限。');
+  account = Object.freeze({id:user.id, login:user.login, owner:user.id === project.owner?.id});
   key = token;
-  return user.login;
+}
+
+export async function revalidate() {
+  const previous = currentUser();
+  const project = await request(repo);
+  if (account === previous && !canWrite(project)) disconnect();
 }
 
 function fileParts(path) {
@@ -56,16 +80,6 @@ export async function readPost(path) {
   if (file.encoding !== 'base64' || !file.content || file.path !== path) throw new Error('无法读取文章源文件。');
   const bytes = Uint8Array.from(atob(file.content), char => char.charCodeAt(0));
   return { ...fields, path, sha:file.sha, text:new TextDecoder('utf-8',{fatal:true}).decode(bytes) };
-}
-
-// Calculate the Git blob id from the exact UTF-8 bytes of the deployed copy.
-// If Jekyll expanded other Liquid, its hash won't match and commit() will stop.
-export async function deployedPost({path, source}) {
-  const bytes = new TextEncoder().encode(source);
-  const raw = new TextEncoder().encode('blob ' + bytes.length + '\0' + source);
-  const hash = await crypto.subtle.digest('SHA-1', raw);
-  const sha = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
-  return { ...fileParts(path), path, sha, text:source };
 }
 
 // Pin reads to a single head commit. Unrelated edits already on main are retained.
@@ -100,7 +114,7 @@ async function upload(path, blob) {
 // One tree + one fast-forward update publishes an article and its media together.
 // A changed post or a concurrent branch update must never be overwritten.
 export async function commit({path, sha, text, images = []}) {
-  if (!connected()) throw new Error('请先连接 GitHub。');
+  currentUser();
   const {slug} = fileParts(path);
   const remove = text === null;
   const base = await snapshot();

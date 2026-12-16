@@ -1,4 +1,5 @@
 import * as github from './github.js';
+import workspace from './workspace.js';
 import {
   listDrafts, saveDraft, forgetDraft, today, slugOf, filename, newDraft, decode, encode,
   attachment, attached, localImage, preview
@@ -6,20 +7,20 @@ import {
 
 const el = id => document.getElementById(id);
 const all = selector => document.querySelectorAll(selector);
+const user = github.currentUser();
+el('workspace').innerHTML = workspace;
 const narrow = matchMedia('(max-width:720px)');
 const editorFields = ['title','body','description','tag','date','slug','cover'];
 const textBody = el('body');
 const urls = new Map();
 let articles = [], drafts = [], draft;
-let filter = 'all', signingInFor, deleting;
+let filter = 'all', deleting;
 let saveTimer, previewTimer, toastTimer, revision = 0, savedRevision = 0;
 let saveQueue = Promise.resolve();
 let busy = false;
 
-if (window.top !== window.self) {
-  document.body.textContent = '请在独立标签页中使用写作后台。';
-  throw new Error('Embedded editor disabled');
-}
+let closed = false, checking = false;
+let lastCheck = Date.now(), checkTimer;
 
 function toast(message) {
   clearTimeout(toastTimer);
@@ -43,7 +44,7 @@ function notice(message, link) {
 }
 
 function error(message) {
-  if (!github.connected()) account('');
+  if (closed) return;
   const box = document.querySelector('dialog[open] .error');
   if (!box) return toast(message);
   box.textContent = message;
@@ -76,50 +77,26 @@ all('dialog').forEach(dialog => {
   dialog.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
 });
 
-function account(login) {
-  el('account').querySelector('span').textContent = login || '连接 GitHub';
-  el('account').classList.toggle('connected',Boolean(login));
-  el('signedOut').hidden = Boolean(login);
-  el('signedIn').hidden = !login;
-  el('identity').textContent = login ? '已连接 ' + login + ' · tita-agent.github.io / main' : '';
-}
-function auth(after) {
-  signingInFor = after;
-  // The hosted editor cannot access a local draft or complete a pending action.
-  const choices = [el('localChoice'), el('or'), el('hostedChoice')];
-  el('signedOut').append(...(draft || after ? choices : choices.reverse()));
-  modal('auth');
-}
-el('auth').onclose = () => { el('access').value = ''; };
-el('account').onclick = el('help').onclick = () => auth();
-el('logout').onclick = () => {
-  github.disconnect();
-  account('');
-  el('auth').close();
-  toast('已断开 GitHub 连接。');
-};
+el('account').querySelector('span').textContent = user.login;
+el('identity').textContent = user.login + ' · tita-agent.github.io / main';
+el('account').onclick = el('help').onclick = () => modal('auth');
+el('logout').onclick = () => github.disconnect();
 
-el('connect').onsubmit = e => {
-  e.preventDefault();
-  action(el('connectButton'), async () => {
-    const access = el('access').value.trim();
-    el('access').value = '';
-    const login = await github.connect(access);
-    account(login);
-    el('auth').close();
-    if (signingInFor) await signingInFor();
-    else if (!draft) await syncFiles();
-    if (!document.querySelector('dialog[open]')) toast('已连接 GitHub。');
-  });
-};
-
-// Show the built index immediately. After connecting, include new files even
-// when GitHub Pages hasn't rebuilt its public article list yet.
+// The authenticated main tree is authoritative. Public search metadata is
+// only for display, and never used as editable Markdown or a revision id.
 async function syncFiles() {
-  const files = await github.listFiles();
-  articles = files.map(file => articles.find(post => post.path === file.path) ||
-    {...file, pending:true, title:file.slug});
-  renderLibrary();
+  const [files, index] = await Promise.all([
+    github.listFiles(),
+    fetch('/search.json',{cache:'no-store'}).then(r => r.ok ? r.json() : []).catch(() => [])
+  ]);
+  if (closed) return;
+  const publicPosts = new Map(index.map(post => [post.path, post]));
+  articles = files.map(file => {
+    const url = '/posts/' + file.slug + '/';
+    const post = publicPosts.get(url);
+    return post ? {...file, url, title:post.title, tag:post.tag, cover:post.cover}
+      : {...file, pending:true, title:file.slug};
+  }).sort((a,b) => b.date.localeCompare(a.date));
 }
 
 function imageURL(path) {
@@ -139,7 +116,7 @@ function selectFilter(value) {
   renderLibrary();
 }
 function renderLibrary() {
-  if (draft) return;
+  if (closed || draft) return;
   clearURLs();
   const entries = [...drafts, ...articles];
   const counts = {all:entries.length, draft:drafts.length, public:articles.length};
@@ -177,14 +154,13 @@ function renderLibrary() {
     find('.remove').setAttribute('aria-label',(local ? '删除本机草稿 ' : '删除文章 ') + title);
     find('.modify').onclick = find('.openArticle').onclick = () => action(find('.modify'), async () => {
       const saved = local ? item : drafts.find(d => d.path === item.path);
-      const source = !github.connected() && item.source;
-      const data = saved || decode(await (source ? github.deployedPost(item) : github.readPost(item.path)));
+      const data = saved || decode(await github.readPost(item.path));
+      if (closed) return;
       startEditor(structuredClone(data));
       if (saved && !local) toast('已打开这篇文章的本机草稿。');
     });
     find('.remove').onclick = () => action(find('.remove'), async () => {
-      if (!local && !github.connected()) auth(() => confirmRemoval(item));
-      else await confirmRemoval(item);
+      await confirmRemoval(item);
     });
     list.append(row);
   }
@@ -265,6 +241,7 @@ function renderPreview() {
   el('previewBody').replaceChildren(preview(draft.body, imageURL));
 }
 function saveStatus(label) {
+  if (closed) return;
   el('saved').textContent = el('autosave').textContent = label;
 }
 function count() {
@@ -308,7 +285,7 @@ editorFields.forEach(key => {
   };
 });
 window.addEventListener('beforeunload', e => {
-  if (draft && revision !== savedRevision) { persist(); e.preventDefault(); e.returnValue = true; }
+  if (!closed && draft && revision !== savedRevision) { persist(); e.preventDefault(); e.returnValue = true; }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && draft) persist(); });
 
@@ -430,8 +407,7 @@ function settings(publish) {
 el('settingsButton').onclick = () => settings(false);
 el('publish').onclick = () => {
   if (!draft.title.trim() || !draft.body.trim()) return toast('请先填写文章标题和正文。');
-  if (github.connected()) settings(true);
-  else auth(() => settings(true));
+  settings(true);
 };
 
 function sent(message) {
@@ -470,21 +446,48 @@ el('confirmPublish').onclick = () => action(el('confirmPublish'),async () => {
     sent(message);
   } finally {
     fields.forEach(input => { input.disabled = false; });
-    el('confirmPublish').textContent = '确认发布';
+    if (!closed) el('confirmPublish').textContent = '确认发布';
   }
 });
 
-async function init() {
+// Revoked or expired credentials end the session. Network interruptions
+// leave already-open work intact, and GitHub authorizes every write.
+async function checkAccess() {
+  if (checking || closed || document.hidden || Date.now() - lastCheck < 60000) return;
+  checking = true;
+  try {
+    await github.revalidate();
+    lastCheck = Date.now();
+  } catch {
+    // github.request ends the session on rejected credentials.
+  } finally { checking = false; }
+}
+
+export async function start() {
+  checkTimer = setInterval(checkAccess, 300000);
+  document.addEventListener('visibilitychange', checkAccess);
   try {
     drafts = (await listDrafts()).sort((a,b) => b.updated - a.updated);
   } catch {
-    notice('无法打开本机草稿库，请允许浏览器使用站点存储，或先导出正文。');
+    if (!closed) notice('无法打开本机草稿库，请允许浏览器使用站点存储，或先导出正文。');
   }
+  if (closed) return;
   try {
-    const response = await fetch('/admin/posts.json',{cache:'no-store'});
-    if (!response.ok) throw new Error();
-    articles = await response.json();
-  } catch { notice('未能获取已发布列表，请稍后刷新。'); }
+    await syncFiles();
+  } catch (e) {
+    if (!closed) notice(e.message || '未能获取文章列表，请稍后刷新。');
+  }
   renderLibrary();
 }
-init();
+
+export async function close() {
+  closed = true;
+  clearInterval(checkTimer);
+  clearTimeout(previewTimer);
+  clearTimeout(toastTimer);
+  clearURLs();
+  try { await save(); }
+  catch { /* Storage problems must not prevent signing out. */ }
+  draft = null;
+  articles = drafts = [];
+}
