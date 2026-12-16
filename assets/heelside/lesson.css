@@ -1,0 +1,137 @@
+.lesson {margin:36px 0 72px;--blue:#3255ed}
+.lesson [hidden] {display:none!important}
+.lesson-heading,.controls,.cameras,.time,.meter,.gesture,.below,.fall {display:flex;align-items:center}
+.lesson-heading,.below {justify-content:space-between;gap:16px}
+.lesson-heading {align-items:flex-end;margin-bottom:24px}
+.lesson-heading h1 {font-size:clamp(32px,3.4vw,44px);letter-spacing:-.04em;margin-top:10px}
+.stance {background:var(--soft);border:1px solid var(--line);padding:4px;border-radius:13px}
+.stance button,.cameras button {padding:0 15px;height:35px;border-radius:9px;font-size:14px;white-space:nowrap;font-weight:550}
+.stance button {color:var(--muted)}
+.stance button[aria-pressed=true] {background:var(--surface);color:var(--accent);box-shadow:0 2px 6px #21345114}
+.player {border-radius:23px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 32px #10204709}
+.slope {width:100%;height:clamp(432px,54vh,550px);position:relative;isolation:isolate;background:#d4e8fc}
+.slope:has(video:not([hidden])) {height:auto;aspect-ratio:16/9}
+.slope canvas,.slope video,.hud {position:absolute;inset:0;width:100%;height:100%}
+.slope canvas {cursor:grab;touch-action:none;outline-offset:-4px}
+.slope canvas:active {cursor:grabbing}
+.hud {pointer-events:none;align-items:flex-start;gap:8px;color:#132746;--gap:20px;padding:var(--gap)}
+.hud button,.transport button,.steps button {display:flex;align-items:center;justify-content:center;gap:7px}
+.hud button {pointer-events:auto}
+.hud button:focus-visible {outline-color:var(--blue)}
+.cameras,.tool,.meter {background:#fffffff2;border:1px solid #ffffffbf;box-shadow:0 2px 8px #163a6712,0 6px 22px #163a6707}
+.cameras {border-radius:13px;padding:3px;margin-right:auto}
+.cameras button {height:34px;font-size:14px;gap:6px;padding-inline:13px}
+.cameras button[aria-pressed=true],#playback {color:#fff;background:var(--blue)}
+.cameras .icon {width:17px;height:17px}
+.tool {width:42px;height:42px;border-radius:12px}
+.gesture,.fall {font:500 13px/1.4 Space,sans-serif;color:#31496d;gap:5px;position:absolute;right:var(--gap);bottom:var(--gap)}
+.gesture {background:#ffffffcf;border-radius:99px;padding:7px 12px}
+.gesture .icon {width:19px;height:19px}
+.fall {color:#2744c9;font-weight:600;font-size:15px;bottom:10%;left:50%;width:max-content;transform:translateX(-50%);gap:8px}
+.fall .icon {width:34px;transform-origin:center}
+.meter {position:absolute;left:var(--gap);bottom:var(--gap);padding:10px 17px 10px 13px;gap:9px;border-radius:15px}
+.meter svg {width:72px}
+.meter span {display:block;font-size:12px;line-height:1.5;color:#425775}
+.meter b {font-size:26px;display:block;width:46px;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.transport {gap:18px;padding:14px 24px}
+#playback {width:42px;height:42px;border-radius:50%;flex:none}
+#playback .icon {width:19px}
+.time {gap:6px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.time span {color:var(--ink);min-width:5ch;text-align:right}
+#scrub {flex:1;min-width:0;width:0;height:36px;cursor:pointer;appearance:none;margin:0 5px;--progress:50%;--track:linear-gradient(to right,var(--blue) var(--progress),var(--line) var(--progress))}
+#scrub::-webkit-slider-runnable-track {height:5px;background:var(--track);border-radius:8px}
+#scrub::-moz-range-track {height:5px;background:var(--track);border-radius:8px}
+#scrub::-webkit-slider-thumb {appearance:none;width:16px;height:16px;background:var(--blue);border-radius:50%;margin-top:-5.5px;box-shadow:0 0 0 3px var(--surface)}
+#scrub::-moz-range-thumb {width:16px;height:16px;background:var(--blue);border:none;border-radius:50%;box-shadow:0 0 0 3px var(--surface)}
+.speed {display:flex;position:relative;align-items:center}
+.speed select {appearance:none;cursor:pointer;color:var(--ink);background:var(--surface);border:0;font:600 15px Space,sans-serif;padding:7px 17px 7px 2px;text-align:center}
+.speed svg {pointer-events:none;width:11px;position:absolute;right:0}
+#repeatStep {font-size:14px;font-weight:550;white-space:nowrap;height:38px;border-radius:9px;padding-inline:10px;color:var(--body)}
+#repeatStep .icon {width:18px;height:18px}
+#repeatStep[aria-pressed=true] {background:var(--tint);color:var(--accent)}
+.steps {border-block:1px solid var(--line);background:var(--bg)}
+.steps button {position:relative;flex:1;padding:15px 4px;font-weight:550;color:var(--muted);gap:11px}
+.steps b {font:700 15px Space,sans-serif;letter-spacing:.025em}
+.steps button[aria-pressed=true] {color:var(--accent);background:var(--tint)}
+.steps button[aria-pressed=true]::after {content:"";height:3px;position:absolute;inset:auto 0 0;background:var(--blue)}
+.cue {display:block;padding:19px 28px;text-align:center;font-weight:500;font-size:16px;color:var(--body);line-height:1.7}
+.below {color:var(--muted);font-size:13px;padding:16px 3px}
+.below .link {flex:none;font-size:13px;gap:6px}
+.lesson-text {margin-block:34px 0}
+.lesson-text .prose h2 {font-size:clamp(24px,3vw,29px);letter-spacing:-.03em}
+.lesson-text .prose h3 {font-size:20px}
+.lesson-text .prose li {margin:12px 0}
+.lesson-text .prose ol {padding-left:1.5em}
+.lesson-text .prose li::marker {color:var(--accent);font-weight:650}
+.credit {font-size:14px;color:var(--muted);margin-block:42px 20px}
+.credit a {text-decoration:underline;text-underline-offset:3px}
+.player.expanded,.player:fullscreen {position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;border-radius:0;border:0;overflow:auto;width:100%;height:100dvh}
+.player:is(.expanded,:fullscreen) .slope {height:auto;min-height:240px;flex:1}
+body:has(.player.expanded) {overflow:hidden}
+@media(hover:hover) {
+  .cameras button[aria-pressed=false]:hover,.tool:hover {background:#e9efff;color:#2344ce}
+  .steps button:hover,.stance button:hover,#repeatStep:hover {color:var(--accent)}
+  #playback:hover {background:#1939ce}
+}
+@media(max-width:860px) {
+  .slope {height:420px}
+  .hud {--gap:14px}
+  .transport {padding:11px 15px;gap:13px}
+  .cameras button {padding-inline:11px}
+  .steps button {font-size:15px;gap:8px}
+  .lesson {margin-top:28px}
+}
+@media(max-width:680px) {
+  .lesson-heading {align-items:flex-start;display:block;margin-bottom:15px}
+  .lesson-heading h1 {font-size:clamp(24px,6.9vw,34px);margin-top:16px;letter-spacing:-.05em}
+  .stance {width:max-content;margin-top:16px;padding:3px}
+  .stance button {height:30px;font-size:13px}
+  .slope {height:clamp(370px,106vw,454px)}
+  .player {margin-inline:-3vw;border-radius:18px}
+  .cameras .icon,#repeatStep span,.gesture .icon {display:none}
+  .cameras button {font-size:13px;padding:0 clamp(9px,2.7vw,16px);height:30px}
+  .hud {--gap:12px;gap:6px}
+  .tool {width:38px;height:38px}
+  .tool .icon {width:18px;height:18px}
+  .meter {gap:5px;padding:5px 10px;border-radius:10px}
+  .meter b {font-size:18px;width:32px}
+  .meter svg {width:42px}
+  .meter span,.gesture {font-size:11px}
+  .gesture {padding:5px 8px}
+  .fall {bottom:22%}
+  .transport {padding:10px 13px;gap:9px}
+  .speed select {font-size:14px}
+  .time {gap:3px;font-size:12px}
+  #playback {width:36px;height:36px}
+  #repeatStep {padding:5px}
+  .steps button {font-size:14px;flex-direction:column;gap:3px;padding:9px 0 12px}
+  .steps b {font-size:12px}
+  .cue {font-size:14px;padding:14px 15px;min-height:5.5em;text-align:left}
+  .below,.below .link {font-size:12px}
+  .below {align-items:flex-start;padding:13px 0}
+  .lesson-text {margin-top:20px}
+  .lesson-text .prose h3 {font-size:18px}
+}
+@media(max-width:374px) {
+  .hud {--gap:7px;gap:4px}
+  .cameras button {padding:0 8px}
+  .time {display:none}
+  .steps button {font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape) {
+  .player:is(.expanded,:fullscreen) .steps,.player:is(.expanded,:fullscreen) .cue {display:none}
+  .transport {padding-block:6px}
+}
+
+.bindings {background:#edf5ff;border-radius:18px;margin:25px 0 20px;padding:10px 14px 0;color:#182d4e}
+.bindings svg {display:block;width:100%}
+.bindings figcaption {display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:14px;padding:8px;border-top:1px solid #d3e0f4}
+#mirror,.watch-step {display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-size:14px;font-weight:550}
+#mirror {color:#2447db;padding:4px 10px;background:white;border-radius:8px}
+.watch-step {float:right;letter-spacing:0;line-height:1.7}
+.watch-step .icon {width:15px;height:15px}
+@media(max-width:620px) {
+  .bindings {margin-inline:-2vw;padding:4px 2px 0}
+  .bindings figcaption {padding:7px 15px;font-size:13px}
+  .watch-step {font-size:13px}
+}

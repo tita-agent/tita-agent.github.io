@@ -1,0 +1,32 @@
+<figure class="bindings">
+  <svg role="img" aria-label="俯视雪板，脚尖向外打开，脚尖一侧是前刃，脚跟一侧是后刃" viewBox="0 0 640 244" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="deckShape" d="M77 63Q320 84 563 63C640 56 640 188 563 181Q320 160 77 181C0 188 0 56 77 63Z"/>
+      <g id="snowBoot">
+        <rect width="61" height="93" x="-30.5" y="-46.5" rx="17" fill="#abc1ff"/>
+        <path d="M-20 37V12C-20 2-26-19-22-37C-19-59 19-59 22-37C26-19 20 2 20 12V37Q20 51 0 51T-20 37" fill="#142843" stroke="white" stroke-width="3.5"/>
+        <rect x="-24" y="-25" width="48" height="10" rx="4" fill="#d5ff57"/>
+        <rect x="-23" y="1" width="46" height="13" rx="4" fill="#98adcf"/>
+        <path d="M-12 33Q0 40 12 33" fill="none" stroke="#ff8250" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <use href="#deckShape" fill="#3455ef"/>
+    <path d="M67 65L95 178M87 66L115 177" fill="none" stroke="#d7ff51" stroke-width="10"/>
+    <path d="M77 181Q320 160 563 181" fill="none" stroke="#fa5722" stroke-width="6" stroke-linecap="round"/>
+    <g text-anchor="middle" font-size="20" font-weight="600" fill="#27419a">
+      <text x="320" y="34">前刃 · 脚尖侧</text>
+      <text x="320" y="226" fill="#bf360b">后刃 · 脚跟侧</text>
+      <path d="M320 45V67" stroke="#3455ef" stroke-width="3"/>
+      <path d="M320 177V197" stroke="#fa5722" stroke-width="3"/>
+      <text x="147" y="131" fill="white" id="leftRole">前脚</text>
+      <text x="500" y="131" fill="white" id="rightRole">后脚</text>
+      <text x="320" y="116" fill="white" id="leftAngle">左脚 +15°</text>
+      <text x="320" y="144" fill="white" id="rightAngle">右脚 −12°</text>
+    </g>
+    <g transform="translate(204 122)"><use href="#snowBoot" id="leftBinding" transform="rotate(-15)"/></g>
+    <g transform="translate(436 122)"><use href="#snowBoot" id="rightBinding" transform="rotate(12)"/></g>
+    <path d="M204 54v136M436 54v136" stroke="#7385a9" stroke-width="2" stroke-dasharray="5 5"/>
+    <path id="bindingAngles" d="M204 53l-18 4.5M436 53l14 3" stroke="#3455ef" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <figcaption><span id="stanceLabel">左脚在前，板头朝左</span><button type="button" id="mirror" hidden>切换站姿</button></figcaption>
+</figure>

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sculta-3d": "0.4.7",
+    "three": "0.180.0"
+  }
+}

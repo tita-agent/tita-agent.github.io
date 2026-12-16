@@ -1,0 +1,67 @@
+# Tita Blog • heel-side study. Millimetres, Z up. Positive X is the left foot.
+# After GLB conversion (x,z,-y), the rider faces +Z and the heel edge is -Z.
+units("mm")
+smooth(48)
+def oval(a,b,h=0) = [(a*cos(2*pi*i/20),h+b*sin(2*pi*i/20)) for i in range(20)]
+def cushion(x,y,z,b) = box(x,y,z) | bevel(all,b,3)
+def ring(a,b) = [(a*cos(2*pi*i/12),b*sin(2*pi*i/12)) for i in range(12)]
+
+# Cross sections along the running length. Sidecut, taper and upturned tips.
+def section1(w,h,b,t) = [(-h-t,-w),(-h-b,-w),(-h-b,w),(-h-t,w)]
+def ply(b,t) = loft([(-790,section1(6,60,b,t)),(-787,section1(50,56,b,t)),(-774,section1(89,44,b,t)),(-748,section1(120,27,b,t)),(-710,section1(140,11,b,t)),(-667,section1(148,2,b,t)),(-620,section1(149,0,b,t)),(-520,section1(143,0,b,t)),(-400,section1(136,0,b,t)),(-275,section1(131,0,b,t)),(-130,section1(128,0,b,t)),(0,section1(127,0,b,t)),(130,section1(128,0,b,t)),(275,section1(131,0,b,t)),(400,section1(136,0,b,t)),(520,section1(143,0,b,t)),(620,section1(149,0,b,t)),(667,section1(148,2,b,t)),(710,section1(140,11,b,t)),(748,section1(120,27,b,t)),(774,section1(89,44,b,t)),(787,section1(50,56,b,t)),(790,section1(6,60,b,t))]) | rot(0,90,0)
+base = ply(0,6)
+deck = ply(6,15)
+stripe = extrude2d([(420,-136),(479,-139),(605,146),(548,143)],15,16)
+stripeThin = extrude2d([(388,-134),(402,-135),(530,142),(514,141)],15,16)
+tail = extrude2d([(-643,-147),(-573,-145),(-495,141),(-562,143)],15,16)
+baseMark = extrude2d([(399,-130),(470,-135),(600,140),(535,136)],-1,0)
+baseTrim = extrude2d([(366,-132),(382,-132),(510,136),(494,136)],-1,0)
+edge = tube([(-745,119,32),(-710,141,16),(-667,149,7),(-620,150,5),(-520,144,5),(-400,137,5),(-275,132,5),(-130,129,5),(0,128,5),(130,129,5),(275,132,5),(400,137,5),(520,144,5),(620,150,5),(667,149,7),(710,141,16),(745,119,32)],r=7)
+
+# Each shoe is instanced on the board; its straps and highback follow the binding angle.
+pad = cushion(134,259,21,8) | move(0,3,26)
+highback = loft([(25,oval(67,29,103)),(92,oval(76,29,108)),(217,oval(73,23,113)),(258,oval(58,20,113)),(270,oval(36,14,113))])
+sole = cushion(123,289,32,13) | move(0,-7,49)
+toe = loft([(56,oval(62,146,-8)),(84,oval(65,143,-7)),(103,oval(62,136,-4)),(122,oval(60,112,10)),(167,oval(55,78,31)),(197,oval(54,70,30))])
+strap = cushion(144,42,62,16) | rot(-26,0,0) | move(0,-55,135)
+toeBand = cushion(129,38,38,12) | rot(-16,0,0) | move(0,-111,94)
+buckle = cushion(23,30,33,6) | move(67,-62,138)
+
+# Leg segments run upward from one joint to the next; unit lengths are fit by the rig.
+shin = loft([(-37,ring(76,74)),(-29,ring(91,89)),(28,ring(88,92)),(53,ring(94,95)),(80,ring(89,89)),(154,ring(87,84)),(241,ring(88,91)),(318,ring(97,92)),(354,ring(92,94)),(398,ring(92,98)),(439,ring(65,77)),(458,ring(29,43))])
+cuff = loft([(-37,ring(78,77)),(-31,ring(93,91)),(-6,ring(92,93)),(4,ring(90,93))])
+thigh = loft([(-72,ring(56,55)),(-50,ring(82,84)),(5,ring(98,100)),(75,ring(99,99)),(108,ring(93,92)),(163,ring(103,101)),(338,ring(118,118)),(409,ring(116,121)),(471,ring(90,86))])
+pouch = cushion(34,154,158,15) | move(103,0,235)
+flap = cushion(35,156,41,9) | move(109,0,295)
+hips = sphere(1,segs=20,rings=10) | scale(212,142,123) | move(0,4,2)
+
+# Insulated anorak, contrast shoulders, pockets, hood, zipper.
+hem = loft([(-54,oval(214,157)),(-22,oval(229,171)),(5,oval(215,166))])
+coat = loft([(-26,oval(226,168)),(-3,oval(233,176)),(47,oval(236,179)),(119,oval(217,166)),(147,oval(213,170)),(202,oval(200,158)),(343,oval(225,165)),(442,oval(239,151)),(494,oval(213,127)),(528,oval(118,111))])
+yoke = loft([(370,oval(231,168)),(433,oval(247,162)),(470,oval(238,153)),(495,oval(214,142)),(530,oval(128,126))])
+zip = tube([(0,-168,301),(0,-167,367),(0,-163,430),(0,-145,491),(0,-125,541)],r=7)
+pull = cushion(14,11,39,4) | move(1,-174,395)
+frontPocket = cushion(279,63,129,28) | move(0,-139,185)
+pocketLip = cushion(261,38,29,11) | move(0,-161,237)
+patch = cushion(66,16,34,6) | move(103,-148,423)
+hood = loft([(313,oval(89,42,140)),(355,oval(156,64,146)),(416,oval(187,75,152)),(461,oval(189,90,138)),(492,oval(160,79,101)),(516,oval(130,68,82))])
+collar = loft([(476,oval(129,123)),(524,oval(152,142)),(573,oval(143,139)),(588,oval(115,120))])
+
+# Sleeves run down from the parent joint, gloves are on the same axis.
+arm = loft([(-361,ring(54,54)),(-326,ring(75,79)),(-297,ring(81,82)),(-241,ring(78,78)),(-193,ring(84,85)),(-112,ring(96,94)),(-44,ring(105,102)),(12,ring(99,97)),(53,ring(75,81)),(76,ring(33,37))])
+shoulder = loft([(-109,ring(99,98)),(-48,ring(108,104)),(7,ring(105,100)),(52,ring(85,83)),(79,ring(54,54)),(86,ring(27,29))])
+armTrim = loft([(-144,ring(94,95)),(-118,ring(99,97))])
+sleeve = loft([(-300,ring(59,65)),(-246,ring(69,73)),(-192,ring(74,79)),(-150,ring(69,72)),(-81,ring(84,87)),(-35,ring(76,79)),(15,ring(78,80)),(53,ring(64,66)),(70,ring(40,46))])
+band = loft([(-296,ring(63,67)),(-265,ring(69,74))])
+glove = loft([(-163,ring(15,19)),(-154,ring(34,47)),(-124,ring(48,57)),(-45,ring(51,60)),(-14,ring(50,49)),(15,ring(60,67)),(50,ring(59,65))])
+thumb = sphere(1,segs=12,rings=8) | scale(29,34,63) | rot(-23,0,0) | move(29,-49,-61)
+
+# Head pivot at the base of the neck, visor faces -Y.
+mask = loft([(-35,oval(83,97)),(25,oval(85,104)),(59,oval(92,115,-5)),(99,oval(107,125)),(172,oval(109,114)),(211,oval(90,99))])
+helmet = loft([(125,oval(125,147,4)),(145,oval(135,159)),(212,oval(137,159,5)),(251,oval(128,147,8)),(281,oval(106,123,10)),(301,oval(77,93,12)),(313,oval(38,49,12)),(315,oval(14,20,12))])
+brim = loft([(183,oval(140,169,-8)),(194,oval(142,172,-8)),(202,oval(137,169,-6))])
+headBand = loft([(127,oval(138,160,3)),(166,oval(139,166,3))])
+ear = sphere(1,segs=16,rings=8) | scale(29,65,63) | move(106,23,99)
+frame = loft([(87,oval(82,42,-112)),(97,oval(109,65,-100)),(123,oval(125,74,-94)),(165,oval(131,77,-94)),(183,oval(122,67,-104)),(193,oval(94,43,-111))])
+lens = loft([(94,oval(70,55,-111)),(106,oval(105,69,-103)),(127,oval(120,78,-97)),(164,oval(125,80,-97)),(180,oval(112,69,-108)),(185,oval(90,57,-112))])
+vent = cushion(13,67,13,5) | rot(0,0,7) | move(42,-13,307)
