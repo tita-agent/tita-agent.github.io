@@ -22,69 +22,85 @@ layout: default
       {% include meta.html %}
       <h1>{{ page.title | escape }}</h1>
     </div>
-    <div class="stance controls" role="group" aria-label="滑行站姿" hidden>
-      <button data-foot="1" aria-pressed="true">左脚在前</button>
-      <button data-foot="-1" aria-pressed="false">右脚在前</button>
+    <div class="lesson-files">
+      <a class="link" id="openSchools" href="/assets/heelside/five-schools-silent.html" target="_blank" rel="noopener">独立打开<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="link" href="/assets/heelside/five-schools-silent.html" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>离线版<span> · 1.90 MB</span></a>
+    </div>
+    <div class="lesson-bar" id="demonstration">
+      <div class="stance" id="lessonModes" role="group" aria-label="选择演示" hidden>
+        <button aria-controls="schools" aria-pressed="true">五组对照</button>
+        <button aria-controls="basic" aria-pressed="false">单弯入门</button>
+      </div>
+      <p id="lessonHint" role="status"></p>
+      <div class="stance controls" id="basicStance" role="group" aria-label="滑行站姿" hidden>
+        <button data-foot="1" aria-pressed="true">左脚在前</button>
+        <button data-foot="-1" aria-pressed="false">右脚在前</button>
+      </div>
     </div>
   </div>
 
-  <section class="player" aria-label="后刃转弯动作演示">
-    <div class="slope">
-      <video id="film" poster="{{ page.cover | escape }}" src="/assets/heelside/turn.mp4" controls playsinline muted loop preload="none" aria-label="左脚在前的后刃刻滑示范，动作说明见下文"></video>
-      <canvas id="ride" hidden tabindex="0" aria-label="单板滑雪 3D 动画。拖动旋转，双指缩放。空格播放或暂停，左右方向键逐步查看。"></canvas>
-      <div class="hud controls" hidden>
-        <div class="cameras" role="group" aria-label="镜头视角">
-          <button data-view="follow" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#follow"/></svg>跟拍</button>
-          <button data-view="nose" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#nose"/></svg>板头</button>
-          <button data-view="heel" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#heel"/></svg>背面</button>
-          <button data-view="above" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#above"/></svg>俯视</button>
-        </div>
-        <button id="resetView" class="tool" aria-label="重置视角" title="重置视角"><svg class="icon" aria-hidden="true"><use href="#center"/></svg></button>
-        <button id="expandView" class="tool" aria-label="全屏观看" title="全屏观看"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-        <div class="meter">
-          <svg viewBox="0 0 82 52" aria-hidden="true">
-            <path d="M2 44H80" stroke="#99abc3" stroke-width="2" stroke-linecap="round"/>
-            <path id="angleArc" fill="#395aec25" stroke="#3454ef" stroke-width="1.5"/>
-            <path id="edge" d="M10 42H72" stroke="#1a3464" stroke-width="5" stroke-linecap="round"/>
-            <circle id="contact" cx="10" cy="42" r="4" fill="#ff571f"/>
-          </svg>
-          <div><span id="edgeLabel">后刃</span><b id="angle">34°</b></div>
-        </div>
-        <span class="gesture"><svg class="icon" aria-hidden="true"><use href="#drag"/></svg>拖动旋转</span>
-        <span class="fall" hidden>落线 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-      </div>
-    </div>
-    <div class="transport controls" hidden>
-      <button id="playback" aria-label="播放" title="播放"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
-      <div class="time"><span id="current">00:05</span> / 00:10</div>
-      <input type="range" min="0" max="1000" value="500" step="1" id="scrub" aria-label="动作进度">
-      <label class="speed">
-        <select aria-label="播放速度">
-          <option value="0.25">0.25×</option>
-          <option value="0.5">0.5×</option>
-          <option value="1" selected>1.0×</option>
-          <option value="1.5">1.5×</option>
-        </select>
-        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </label>
-      <button id="repeatStep" aria-pressed="false" aria-label="循环当前阶段" title="循环当前阶段"><svg class="icon" aria-hidden="true"><use href="#repeat"/></svg><span>循环此段</span></button>
-    </div>
-    <div class="steps controls" role="group" aria-label="分解动作，点击暂停在关键帧" hidden>
-      <button data-step="0" aria-pressed="false"><b>01</b>释放前刃</button>
-      <button data-step="1" aria-pressed="false"><b>02</b>后刃入弯</button>
-      <button data-step="2" aria-pressed="true"><b>03</b>弯中承压</button>
-      <button data-step="3" aria-pressed="false"><b>04</b>出弯换刃</button>
-    </div>
-    <p class="cue controls" hidden></p>
+  <section id="schools" aria-label="五组刻滑同步对照" hidden>
+    <iframe title="单板刻滑 3D 交互教程 · 五组对照与发力分解" allowfullscreen></iframe>
   </section>
-  <div class="below">
-    <span id="usage">视频为左脚在前示范。下方有动作分解。</span>
-    <a class="link" href="/assets/heelside/turn.mp4" download="Tita-后刃刻滑.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载示范视频</a>
+  <div id="basic">
+    <section class="player" aria-label="后刃转弯动作演示">
+      <div class="slope">
+        <video id="film" poster="{{ page.cover | escape }}" src="/assets/heelside/turn.mp4" controls playsinline muted loop preload="none" aria-label="左脚在前的后刃刻滑示范，动作说明见下文"></video>
+        <canvas id="ride" hidden tabindex="0" aria-label="单板滑雪 3D 动画。拖动旋转，双指缩放。空格播放或暂停，左右方向键逐步查看。"></canvas>
+        <div class="hud controls" hidden>
+          <div class="cameras" role="group" aria-label="镜头视角">
+            <button data-view="follow" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#follow"/></svg>跟拍</button>
+            <button data-view="nose" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#nose"/></svg>板头</button>
+            <button data-view="heel" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#heel"/></svg>背面</button>
+            <button data-view="above" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#above"/></svg>俯视</button>
+          </div>
+          <button id="resetView" class="tool" aria-label="重置视角" title="重置视角"><svg class="icon" aria-hidden="true"><use href="#center"/></svg></button>
+          <button id="expandView" class="tool" aria-label="全屏观看" title="全屏观看"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <div class="meter">
+            <svg viewBox="0 0 82 52" aria-hidden="true">
+              <path d="M2 44H80" stroke="#99abc3" stroke-width="2" stroke-linecap="round"/>
+              <path id="angleArc" fill="#395aec25" stroke="#3454ef" stroke-width="1.5"/>
+              <path id="edge" d="M10 42H72" stroke="#1a3464" stroke-width="5" stroke-linecap="round"/>
+              <circle id="contact" cx="10" cy="42" r="4" fill="#ff571f"/>
+            </svg>
+            <div><span id="edgeLabel">后刃</span><b id="angle">34°</b></div>
+          </div>
+          <span class="gesture"><svg class="icon" aria-hidden="true"><use href="#drag"/></svg>拖动旋转</span>
+          <span class="fall" hidden>落线 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </div>
+      </div>
+      <div class="transport controls" hidden>
+        <button id="playback" aria-label="播放" title="播放"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+        <div class="time"><span id="current">00:05</span> / 00:10</div>
+        <input type="range" min="0" max="1000" value="500" step="1" id="scrub" aria-label="动作进度">
+        <label class="speed">
+          <select aria-label="播放速度">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.5">1.5×</option>
+          </select>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </label>
+        <button id="repeatStep" aria-pressed="false" aria-label="循环当前阶段" title="循环当前阶段"><svg class="icon" aria-hidden="true"><use href="#repeat"/></svg><span>循环此段</span></button>
+      </div>
+      <div class="steps controls" role="group" aria-label="分解动作，点击暂停在关键帧" hidden>
+        <button data-step="0" aria-pressed="false"><b>01</b>释放前刃</button>
+        <button data-step="1" aria-pressed="false"><b>02</b>后刃入弯</button>
+        <button data-step="2" aria-pressed="true"><b>03</b>弯中承压</button>
+        <button data-step="3" aria-pressed="false"><b>04</b>出弯换刃</button>
+      </div>
+      <p class="cue controls" hidden></p>
+    </section>
+    <div class="below">
+      <span id="usage">视频为左脚在前示范。下方有动作分解。</span>
+      <a class="link" href="/assets/heelside/turn.mp4" download="Tita-后刃刻滑.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载示范视频</a>
+    </div>
   </div>
 
   <div class="narrow lesson-text">
     <div class="prose">{{ content }}</div>
-    <p class="credit">模型由 <a href="https://github.com/wrong-nebula/sculta">Sculta</a> 制作，使用 Three.js 实时渲染。角度和动作节奏均为教学示意。</p>
+    <p class="credit">雪板与滑手由 <a href="https://github.com/wrong-nebula/sculta">Sculta</a> 建模，使用 Three.js 渲染。人体模型改编自 <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/">BodyParts3D</a>（© The Database Center for Life Science，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），经简化、调整比例和动画绑定。关节角度来自模型，肌群与压力仅作教学示意。</p>
     <div class="end">
       <a class="link" href="/#latest"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>返回文章列表</a>
       <button id="share">复制文章链接</button>
