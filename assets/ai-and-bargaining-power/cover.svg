@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <title>三把钥匙与一座由 AI 控制的工厂</title>
+  <defs>
+    <radialGradient id="paper" cx=".52" cy=".49" r=".75">
+      <stop stop-color="#fcfdff"/><stop offset="1" stop-color="#c8d9ff"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle r="2.3" cx="7" cy="7" fill="#597bd6" opacity=".25"/>
+    </pattern>
+    <linearGradient id="cobalt" x2=".35" y2=".88">
+      <stop stop-color="#789aff"/><stop offset="1" stop-color="#3756df"/>
+    </linearGradient>
+    <linearGradient id="siding" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".79" stop-color="#eef4ff"/>
+      <stop offset=".8" stop-color="#cedeff"/>
+    </linearGradient>
+    <linearGradient id="stack">
+      <stop stop-color="#d2e1ff"/><stop offset=".25" stop-color="#fff"/>
+      <stop offset=".64" stop-color="#f3f8ff"/><stop offset=".65" stop-color="#a3bcfb"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".25" y2="1">
+      <stop stop-color="#fff09b"/><stop offset=".56" stop-color="#ffca44"/><stop offset="1" stop-color="#ffac31"/>
+    </linearGradient>
+    <path id="spark" d="M0-27Q3-4 23 0Q3 4 0 27Q-3 4-23 0Q-3-4 0-27Z"/>
+    <g id="chimney">
+      <path d="M-32 160-28 0H28L32 160Z" fill="url(#stack)"/>
+      <path d="M-29 43Q0 53 29 43L30 74Q0 85-30 74Z" fill="#557aff" stroke-width="6"/>
+      <path d="M-36 0V16C-36 28 36 28 36 16V0Z" fill="#8daafa"/>
+      <ellipse rx="36" ry="10" fill="#dbe9ff"/>
+    </g>
+    <g id="roof">
+      <path d="M0 0 140-63 252 20 112 83Z" fill="url(#cobalt)"/>
+      <path d="M23 4 140-49" stroke="#b5d5ff" stroke-width="7"/>
+      <path d="M52-17 140 49M90-34 178 32" stroke="#284aca" stroke-width="5"/>
+      <path d="M0 0v14l112 83V83Z" fill="#a9c5ff" stroke-width="6"/>
+    </g>
+    <g id="window">
+      <rect width="68" height="62" rx="7" fill="#7da7fc"/>
+      <path d="m9 38 28-29h14L9 52Z" fill="#c7efff" stroke="none"/>
+      <path d="M34 2V60M1 29H66" stroke-width="6"/>
+    </g>
+    <g id="key">
+      <path fill="#df812c" d="M-54 0A54 54 0 0 1 52-14H161L178 1V40H149V23H124V39H98V22H51A54 54 0 0 1-54 6Z"/>
+      <path fill="url(#gold)" d="M-54-6A54 54 0 0 1 51-23H160L178-6V30H149V13H124V29H98V12H51A54 54 0 0 1-54-6Z"/>
+      <circle cx="-11" cy="-6" r="18" fill="#ebf2ff"/>
+      <path d="M-34-27A39 39 0 0 1 18-40M58-10H151" stroke="#fffae0" stroke-width="7"/>
+    </g>
+  </defs>
+  <rect width="1200" height="680" fill="url(#paper)"/>
+  <rect width="1200" height="680" fill="url(#grid)"/>
+  <g id="factory" stroke="#172850" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M210 233C-91 614 1301 717 1004 223C907 63 359 43 210 233Z"
+          stroke="#698bee" stroke-width="6" stroke-dasharray="13 20"/>
+    <path d="m286 457 201-87 451 61-199 92Z" stroke="none" fill="#5275d2" opacity=".19"/>
+    <path d="M314 433v24l386 48 182-82v-24Z" fill="#5476eb"/>
+    <path d="M700 482v23l182-82v-24Z" fill="#354abb"/>
+    <path d="m314 433 182-82 386 48-182 82Z" fill="#bccfff"/>
+    <use href="#chimney" transform="translate(799 150) scale(.76)"/>
+    <use href="#chimney" transform="translate(720 98)"/>
+    <path d="M693 303 833 240V403L693 466Z" fill="#a3bfff"/>
+    <g transform="translate(724 324) skewY(-24)">
+      <path d="M0 128V0H80V128Z" fill="#435ba5"/>
+      <path d="M4 23H76M4 47H76M4 71H76M4 95H76" stroke="#9dbbff" stroke-width="6"/>
+      <path d="M-3-25H23" stroke="#182851" stroke-width="19"/>
+      <path d="M-3-25H23" stroke="#78f9db" stroke-width="9"/>
+    </g>
+    <path d="M357 192 469 275V206L581 289V220L693 303V466L357 424Z" fill="url(#siding)"/>
+    <use href="#roof" x="357" y="192"/>
+    <use href="#roof" x="469" y="206"/>
+    <use href="#roof" x="581" y="220"/>
+    <g transform="translate(358 279) skewY(7.125)">
+      <use href="#window" x="22" y="34"/>
+      <use href="#window" x="246" y="34"/>
+      <path d="M28 9H64M141 9H177M254 9H290" stroke-width="7" stroke="#6884c5"/>
+      <path d="M108 51H226M108 80H226M108 109H226M138 21V139M167 21V139M196 21V139" stroke-width="10"/>
+      <rect x="117" y="30" width="100" height="100" rx="18" fill="url(#cobalt)"/>
+      <path d="M158 84a21 21 0 1 1 18 0l6 26H152Z" stroke-width="6" fill="url(#gold)"/>
+    </g>
+    <use href="#key" transform="translate(205 227) rotate(52)"/>
+    <use href="#key" transform="translate(1004 227) scale(-1 1) rotate(52)"/>
+    <use href="#key" transform="translate(529 570) rotate(2)"/>
+    <g stroke-width="5">
+      <use href="#spark" x="323" y="133" fill="#ffc338"/>
+      <use href="#spark" x="954" y="455" fill="#6488ff"/>
+      <use href="#spark" transform="translate(255 406) scale(.75)" fill="#6084ff"/>
+      <path d="M407 536h22m-11-11v22m461-400h19m-9-9v18M128 339h15m-7-7v15" stroke="#718ad0"/>
+    </g>
+  </g>
+</svg>
