@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 110" fill="none">
+  <defs>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#7d95e6"/></pattern>
+    <linearGradient id="fade"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+    <mask id="m"><rect width="285" height="110" fill="url(#fade)"/></mask>
+    <path id="spark" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z"/>
+  </defs>
+  <rect width="285" height="110" mask="url(#m)" fill="url(#dots)" opacity=".38"/>
+  <path d="M4 88c52 8 80-2 107-31s41-17 32-6c-17 21-31-21 33-23" stroke="#627fff" stroke-dasharray="3 6" stroke-width="2.3" stroke-linecap="round"/>
+  <ellipse cx="82" cy="93" rx="26" ry="6" fill="#7291ff" opacity=".21"/>
+  <g transform="translate(82 70)" stroke="#5474ed" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="4 3">
+    <path d="M0-21 21-11V11L0 22-21 11v-22Z" fill="#99adff" fill-opacity=".24"/>
+    <path d="M-21-11 0 0l21-11M0 0v22"/>
+  </g>
+  <ellipse cx="203" cy="88" rx="39" ry="8" fill="#7291ff" opacity=".26"/>
+  <g stroke="#1b2c5c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m204 15 32 16v34l-32 16-32-16V31Z" fill="#ffbf34"/>
+    <path d="m204 47 32-16v34l-32 16Z" fill="#f79526"/>
+    <path d="M172 31l32-16 32 16-32 16Z" fill="#ffe373"/>
+    <path d="M182 32l20-10m-22 22 10 5" stroke="#fff4bd" stroke-width="3.5"/>
+    <use href="#spark" x="148" y="80" fill="#7a97ff" stroke-width="2"/>
+    <use href="#spark" transform="translate(249 24) scale(.78)" fill="#fff" stroke-width="2.5"/>
+    <path d="M109 19v9m-4-5h8m140 45h7m-3-4v8" stroke="#6282f2" stroke-width="2.5"/>
+  </g>
+</svg>

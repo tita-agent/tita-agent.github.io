@@ -1,0 +1,171 @@
+#timeline {
+  --gutter: 28px;
+  --date: 51px;
+  --gap: 18px;
+  --marker: 36px;
+  --axis: calc(var(--date) + var(--gap) + var(--marker)/2);
+  --inset: calc(var(--date) + 2*var(--gap) + var(--marker));
+  --rule: #d4ddff;
+  --wash: #eaf0ff;
+  --amber: #a14b0b;
+  --gold: #fff1d3;
+  --edge: #d8e1f4;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 6px 28px #1e398309;
+  margin: 2em 0;
+  color: var(--body);
+  line-height: 1.55;
+  scroll-margin-top: 10px;
+  overflow: clip;
+}
+[data-theme=dark] #timeline {
+  --rule: #3d4e79;
+  --wash: #222f55;
+  --amber: #ffd185;
+  --gold: #493720;
+  --edge: #354269;
+}
+#timeline header {
+  padding: 20px var(--gutter) 15px;
+  border-bottom: 1px solid var(--edge);
+  background: url(timeline.svg) right center/auto 100% no-repeat, linear-gradient(110deg, var(--surface) 0%, var(--wash) 96%);
+}
+#timeline h2 {font-size: 25px; margin: 0; line-height: 1.4; letter-spacing: -.02em}
+#timeline .tl-meta {display:flex; align-items:center; gap: 14px; color:var(--muted); font-size:14px; height:34px}
+#timeline button {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 550;
+  padding: 8px 2px;
+  min-height: 40px;
+}
+#timeline button::before {content: ""; display: inline-block; height: 13px; margin-right: 14px; border-left: 1px solid var(--rule); vertical-align: -1px}
+#timeline ol {list-style:none; padding: 9px 0; margin:0}
+#timeline li {position:relative; margin:0; padding:0 var(--gutter)}
+#timeline li:not(:last-child)::before,
+#timeline li:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--gutter) + var(--axis) - 1px);
+  width: 2px;
+  background: var(--rule);
+  z-index: 0;
+  pointer-events: none;
+}
+#timeline li:not(:last-child)::before {top: 39px; bottom: 0}
+#timeline li:not(:first-child)::after {height: 39px; top: 0}
+#timeline summary {
+  position: relative;
+  z-index: 1;
+  display:grid;
+  align-items: start;
+  grid-template-columns: var(--date) var(--marker) 1fr 14px;
+  gap: var(--gap);
+  list-style: none;
+  padding-block: 15px;
+  cursor:pointer;
+  border-radius: 6px;
+}
+#timeline summary:focus-visible {outline-width:2px; outline-offset:-2px; margin-inline:-8px; padding-inline:8px}
+#timeline summary::-webkit-details-marker {display:none}
+#timeline summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 18px;
+  border: solid var(--muted);
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg);
+  transition: transform .18s;
+}
+#timeline [open] summary::after {transform: translateY(4px) rotate(225deg); border-color:var(--accent)}
+#timeline time {
+  color:var(--body);
+  font-size:17px;
+  line-height: 24px;
+  font-weight:650;
+  text-align:right;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  padding-top: 1px;
+}
+#timeline time em {display:block; color:var(--muted); font-size:12px; font-style:normal; line-height:18px; font-weight:500; letter-spacing:0}
+#timeline .tl-key time em {color:var(--accent)}
+#timeline .tl-state {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+  padding:13px var(--gutter);
+  border-top:1px solid var(--line);
+  background:var(--soft);
+}
+#timeline .tl-state svg {width:17px; height:17px; flex:none; stroke:var(--accent); stroke-width:2; fill:none; stroke-linecap:round}
+#timeline summary svg {
+  width:var(--marker);
+  height:var(--marker);
+  padding:8px;
+  margin-top: 5px;
+  color:var(--accent);
+  background:var(--tint);
+  border-radius:50%;
+  fill:none;
+  stroke:currentColor;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  stroke-width:1.9;
+}
+#timeline summary span {font-size:14px; line-height:1.5}
+#timeline summary strong {display:block; font-weight:650; font-size:17px; margin-bottom:2px; line-height:1.45; transition:color .18s}
+#timeline .tl-key {background:linear-gradient(90deg,var(--tint),var(--wash) 55%,var(--tint))}
+#timeline .tl-key svg {background:var(--button); color:white; box-shadow:0 0 0 4px var(--surface),0 4px 14px #3554ef38}
+#timeline .tl-key strong, #timeline .tl-key time, #timeline [open] strong {color:var(--accent)}
+#timeline .tl-unverified svg, #timeline small {color:var(--amber); background:var(--gold)}
+#timeline small {display:inline-block; vertical-align:2px; margin-left:4px; border-radius:5px; padding:1px 7px; font-size:12px; font-weight:600; line-height:1.5; white-space:nowrap}
+#timeline .tl-detail {position:relative; padding:0 20px 18px var(--inset); font-size:15px; line-height:1.8}
+#timeline .tl-detail p {margin:0}
+#timeline .tl-links {margin-top:6px; display:flex; flex-wrap:wrap; gap:0 18px}
+#timeline .tl-links a {font-size:14px; line-height:2.2; text-decoration:none; font-weight:550}
+#timeline .tl-links a::after {content:"↗"; font: 14px sans-serif; margin-left:3px}
+#timeline .tl-links a[href^="#"]::after {content:"↓"}
+@media (hover:hover) {
+  #timeline summary:hover strong {color:var(--accent)}
+  #timeline summary:hover::after {border-color:var(--accent)}
+  #timeline .tl-links a:hover, #timeline button:hover {text-decoration:underline; text-underline-offset:4px}
+}
+@media (max-width:760px){
+  #timeline {--gutter:18px; --gap:13px; --date:45px; --marker:32px}
+  #timeline summary strong {font-size:16px}
+  #timeline time {font-size:16px}
+  #timeline summary svg {padding:7px; margin-top:6px}
+  #timeline .tl-detail {padding-right:0}
+}
+@media (max-width:580px){
+  #timeline {--gutter:16px; --gap:12px; --marker:30px; --axis:15px; --inset:42px; border-radius:17px}
+  #timeline header {padding-block:16px 10px; background-size:clamp(86px,calc(100% - 197px),216px) auto,cover; background-position:right center,center}
+  #timeline h2 {font-size:21px}
+  #timeline .tl-meta, #timeline button {font-size:12px}
+  #timeline .tl-meta {gap:9px}
+  #timeline button::before {margin-right:9px}
+  #timeline ol {padding-block:5px}
+  #timeline summary {grid-template-columns:var(--marker) 1fr 12px; gap:3px var(--gap); padding:13px 0}
+  #timeline time {grid-column:2; padding:0; color:var(--muted); text-align:left; line-height:18px; font-size:14px; letter-spacing:.01em}
+  #timeline time em {display:inline; margin-left:5px}
+  #timeline .tl-state {font-size:13px; gap:6px}
+  #timeline summary svg {grid-column:1; grid-row:1/3; padding:6px; margin-top:0}
+  #timeline summary span {grid-column:2/-1; font-size:13px}
+  #timeline summary strong {font-size:15px; margin-bottom:3px}
+  #timeline summary::after {grid-area:1/3; margin-top:3px}
+  #timeline li:not(:first-child)::after {height:28px}
+  #timeline li:not(:last-child)::before {top:28px}
+  #timeline .tl-detail {font-size:14px; padding-bottom:12px}
+  #timeline .tl-links {gap:0 14px}
+  #timeline .tl-links a {font-size:13px; line-height:2.6}
+}
+@media (max-width:358px){
+  #timeline {--gutter:12px; --gap:9px; --inset:39px}
+  #timeline .tl-state {font-size:12px; letter-spacing:-.02em}
+}

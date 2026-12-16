@@ -20,25 +20,122 @@ cover: /assets/jepa/cover.svg
 
 **截至 12 月 16 日下午，公开证据还不足以支持“彻底解决”这个判断。** 孙俊涵和合作者的两篇预印本有具体、可检验的成果。一篇展示了怎样省去大量动作搜索，另一篇展示了怎样降低特定训练条件下的表征坍塌风险。在他的[个人主页](https://davidsunok.github.io/)、[研究组的公开仓库](https://github.com/zju3dv)和[模型列表](https://huggingface.co/DavidSunok)里，我还没找到足以核验这次多模态预告的技术报告、对应代码和权重。
 
-## 从“坍塌率降到零”到“彻底解决”
+<link rel="stylesheet" href="/assets/jepa/timeline.css">
 
-孙俊涵研究世界模型和机器人控制。JEPA 是一类让模型在特征空间里做预测的架构。他在 11 月谈的是训练时的一个具体问题，到了 12 月，声明的措辞已经指向整个架构。以下时间均为北京时间。
-
-**11 月 19 日**，他[介绍 SADL](https://x.com/DavidSunok47/status/2123394363124523226) 时写下了“Collapse 50% → 0%”。对照论文可以查到用的是什么模型、跑了多少次、怎样定义坍塌。
-
-**12 月 3 日至 6 日**，他[谈到联合训练](https://x.com/DavidSunok47/status/2128353139187503251)，说团队已尝试十多个任务。在[回应第三方 Grid9 测试](https://x.com/DavidSunok47/status/2129578796303151178)时，他说 INTACT 还有改进空间，很快会分享更强的模型。
-
-**12 月 13 日 22:39**，他发出了开头那条声明。23:18，他在[给读者的回复](https://x.com/DavidSunok47/status/2132133109256913271)里进一步说，LLM 走错了方向。他没有说明这次“解决”的范围，两篇已有论文也没有比较两条路线的优劣。
-
-**12 月 14 日**，Yann LeCun 凌晨 04:36 [回复了一个 👀](https://x.com/ylecun/status/2132212969824227661)。当天 19:02，他在同一讨论串里[回应另一位网友](https://x.com/ylecun/status/2132431062282244154)，“He contributes to them. We’ll see the results.” 结合[前后文](https://teapawt.net/ylecun/status/2132431062282244154)，他肯定了孙俊涵对这条研究路线的贡献，对结果仍持观望态度。
-
-同一天下午，Hao Zhang [转述与孙俊涵的交流](https://x.com/HaoZhang623/status/2132369233614967188)，提到系统能与大语言模型和智能体配合，机器人可按“慢一点”“稳一点，但别太慢”等口头要求调整动作。他随后还[分享了演示](https://x.com/HaoZhang623/status/2132403353590100136)。[这段转述](https://teapawt.net/HaoZhang623/status/2132369233614967188)提供了一个可以检验的主张。换个物体、换种说法，机器人还能稳定地调节动作吗？
-
-**12 月 15 日**，一张署名为孙俊涵导师章国锋的微信聊天截图开始流传。[截图及译文](https://teapawt.net/Jubal_Hardin/status/2132784545569112232)和[中文转述](https://m.weibo.cn/2/detail/5376681258780970)提到一个约 1,800 万参数的模型，从零开始用 4,400 条纯仿真数据训练，在 22 个物体上做真机抓放，成功率“80% 多”。
-
-两篇转述都指向同一张截图。我未能独立确认截图来源，也没有找到导师本人公开发布的实验记录。**22 是物体数量，试验总次数仍未知。** 每个物体试几次？掉落后重抓算几次？放到大致位置就算成功，还是必须摆正并停稳？这些细节都会影响成功率。
-
-**12 月 15 日至 16 日**，讨论分成两条线。有人动手实现自己猜想中的新模型，有人回到已经公开的 SADL 仓库，检查训练和评测代码。理解这两条线索，得先弄清楚 JEPA 究竟在预测什么。
+<div id="timeline" role="region" aria-labelledby="从坍塌率降到零到彻底解决">
+  <header>
+    <h2 id="从坍塌率降到零到彻底解决">JEPA 事件时间线</h2>
+    <div class="tl-meta">2026 年 · 北京时间<button type="button" hidden aria-controls="timeline-events">全部展开</button></div>
+  </header>
+  <ol id="timeline-events" role="list">
+    <li>
+      <details>
+        <summary>
+          <time datetime="2026-11-19T20:34:01+08:00">11.19 <em>20:34</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 12h6m-6 4h4"/></svg>
+          <span><strong>SADL 报告训练坍塌率降至零</strong> 特定配置下，坍塌从 5/10 降至 0/10。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>孙俊涵介绍 SADL 时写下了“Collapse 50% → 0%”。论文中对应的是 LeWM 四任务联合训练，换了 10 个随机种子。这个数字只描述这组实验。</p>
+          <div class="tl-links"><a href="https://x.com/DavidSunok47/status/2123394363124523226">孙俊涵原帖</a><a href="https://arxiv.org/html/2611.21596v1#S4.T1">论文表 1</a></div>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>
+          <time datetime="2026-12-06T22:08:45+08:00">12.06 <em>22:08</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+          <span><strong>孙俊涵预告更强的模型</strong> Grid9 测试显示 INTACT 仍有局限。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>12 月 3 日，他说团队已尝试联合训练十多个任务。三天后，他在回复第三方评测时表示，很快会分享一个更强的模型，Grid9 将是首批测试之一。</p>
+          <div class="tl-links"><a href="https://x.com/DavidSunok47/status/2128353139187503251">12 月 3 日回复</a><a href="https://x.com/DavidSunok47/status/2129578796303151178">Grid9 讨论</a></div>
+        </div>
+      </details>
+    </li>
+    <li class="tl-key">
+      <details>
+        <summary>
+          <time datetime="2026-12-13T22:39:46+08:00">12.13 <em>22:39</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l10-5v15L8 15H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM8 9v6l2 6H6l-2-6m17-6a6 6 0 0 1 0 5"/></svg>
+          <span><strong>孙俊涵称“彻底解决了 JEPA”</strong> 预告多模态时代，承诺开源。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>他在 11 月谈的是怎样防止训练坍塌。这次他说解决了整个 JEPA 架构，却没有说明判据。23:18，他又在回复中说大语言模型走错了方向。已有两篇论文都没有比较两条路线的优劣。</p>
+          <div class="tl-links"><a href="https://x.com/DavidSunok47/status/2132123317746499813">声明原帖</a><a href="https://x.com/DavidSunok47/status/2132133109256913271">后续回复</a></div>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>
+          <time datetime="2026-12-14T04:36:01+08:00">12.14 <em>04:36</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.7"/></svg>
+          <span><strong>LeCun 两次回应</strong> 先回 👀，随后表示要等结果。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>04:36，Yann LeCun 留下表情。19:02，他在同一讨论串中写道，“He contributes to them. We’ll see the results.” 他肯定了孙俊涵的研究贡献，尚未对这次声明给出技术评价。</p>
+          <div class="tl-links"><a href="https://x.com/ylecun/status/2132212969824227661">首次回应</a><a href="https://x.com/ylecun/status/2132431062282244154">文字回复</a><a href="https://teapawt.net/ylecun/status/2132431062282244154">讨论串快照</a></div>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>
+          <time datetime="2026-12-14T17:12:32+08:00">12.14 <em>17:12</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span><strong>Hao Zhang 分享机器人演示</strong> 据他转述，机器人能按口令变速。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>14:56，Hao Zhang 转述与孙俊涵的交流，提到模型能与大语言模型和智能体配合，机器人能执行“慢一点”“稳一点，但别太慢”等要求。17:12，他分享了演示。换个物体、换种说法，效果能否保持仍待验证。</p>
+          <div class="tl-links"><a href="https://x.com/HaoZhang623/status/2132369233614967188">交流转述</a><a href="https://x.com/HaoZhang623/status/2132403353590100136">演示原帖</a><a href="https://teapawt.net/HaoZhang623/status/2132369233614967188">转述快照</a></div>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>
+          <time datetime="2026-12-14T21:17:14+08:00">12.14 <em>21:17</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+          <span><strong>社区发布非官方实现</strong> 开发者尝试将语言与状态变化对齐。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>21:17，open_solved_jepa 发布首版。项目借用了先前公开的模块和预训练视觉编码器，无法据此确认孙俊涵新模型的架构或成绩。</p>
+          <div class="tl-links"><a href="https://github.com/vanwayplus/open_solved_jepa/commit/06d9d051a2b2f953822b526c07afe4f863726a92">首版代码</a><a href="#社区已经复现了吗">对比各版实验</a></div>
+        </div>
+      </details>
+    </li>
+    <li class="tl-unverified">
+      <details>
+        <summary>
+          <time datetime="2026-12-15T18:27:15+08:00">12.15 <em>18:27</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></svg>
+          <span><strong>抓放成功率“80% 多” <small>待核实</small></strong> 真机数据源于截图，试验次数未知。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>18:27，Jubal Hardin 转发一张署名为孙俊涵导师章国锋的微信截图。截图称，用 4,400 条仿真数据从零训练约 1,800 万参数的模型，在 22 个物体上测试真机抓放。两篇转述都指向同一张截图。我未能独立确认其来源，也未找到逐次记录和成功判据。</p>
+          <div class="tl-links"><a href="https://teapawt.net/Jubal_Hardin/status/2132784545569112232">截图及译文</a><a href="https://m.weibo.cn/2/detail/5376681258780970">中文转述</a></div>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>
+          <time datetime="2026-12-16T03:29:08+08:00">12.16 <em>03:29</em></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v12m9-3a9 9 0 0 1-9-9"/></svg>
+          <span><strong>SADL 合并训练代码修复</strong> 动作时序和统计方式仍待澄清。</span>
+        </summary>
+        <div class="tl-detail">
+          <p>15 日晚，社区指出训练时未来帧可能通过批归一化影响早期预测。16 日 03:29，孙俊涵合并了可选的修复。讨论涉及此前公开的 SADL 代码，新模型还缺少可独立验证的材料。</p>
+          <div class="tl-links"><a href="https://github.com/zju3dv/SADL/pull/8">训练修复</a><a href="https://github.com/zju3dv/SADL/pull/12">动作时序</a><a href="https://github.com/zju3dv/SADL/issues/13">统计方式</a></div>
+        </div>
+      </details>
+    </li>
+  </ol>
+  <div class="tl-state"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>截至 12 月 16 日，新模型仍待公开验证。</div>
+</div>
+<script src="/assets/jepa/timeline.js" defer></script>
 
 ## 从 GPT 的下一个词元说起
 
