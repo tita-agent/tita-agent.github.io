@@ -18,6 +18,8 @@ npm run build
 
 ## 更新封面和视频
 
-从仓库根目录启动 `jekyll serve --host 127.0.0.1 --port 4000`。确保 Python 环境已安装 Playwright，且系统能找到 Chromium、ffmpeg 和中文字体。在另一个终端从仓库根目录执行 `python3 _tools/heelside/record.py`，会从同一场景重新渲染 240 帧，更新封面和 10 秒的 MP4。
+首页和分享卡片使用文章头部 `cover` 指定的插画（`deep-carve.webp`）。单弯入门视频单独使用演示画面（`cover.webp`）作为封面。
+
+从仓库根目录启动 `jekyll serve --host 127.0.0.1 --port 4000`。确保 Python 环境已安装 Playwright，且系统能找到 Chromium、ffmpeg 和中文字体。在另一个终端从仓库根目录执行 `python3 _tools/heelside/record.py`，会从同一场景重新渲染 240 帧，更新视频封面和 10 秒的 MP4。
 
 提交前检查 `/posts/heel-side-carving/` 的左右脚、四个分段和镜头、时间轴、循环播放及视频回退。将更新过的静态文件和对应源文件一起提交。

@@ -3,7 +3,7 @@ layout: heelside
 title: "单板八字刻滑 · 后刃篇"
 description: "同一个后刃弯，起身式和收腿式差在哪一刻？同步慢放五组 3D 示范，透过雪靴看双踝，再对照蹲坑、膝盖内扣和重心靠后。"
 tag: 单板滑雪
-cover: /assets/heelside/cover.webp
+cover: /assets/heelside/deep-carve.webp
 ---
 
 ## 换刃的那一刻，腿在伸还是在收？
