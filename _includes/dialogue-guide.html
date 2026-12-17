@@ -1,0 +1,50 @@
+<aside class="resume-reading" aria-label="上次阅读" hidden>
+  <button type="button" class="resume-action">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+    <b>继续阅读</b><span></span>
+    <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+  </button>
+  <button type="button" aria-label="清除上次阅读位置" title="清除上次阅读位置" class="clear-position">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+  </button>
+</aside>
+<details class="question-map" open>
+  <summary>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></svg>
+    五次追问
+    <span class="map-expand">展开思考脉络</span><span class="map-collapse">收起</span>
+    <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </summary>
+  <ol role="list">
+    {% for item in page.dialogue_map %}
+    <li>
+      <a href="#{{ item.id }}">
+        <span class="step-number" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+        <strong>{{ item.title | escape }}</strong>
+        {% unless forloop.last %}<i aria-hidden="true"></i>{% endunless %}
+        <span class="step-question">{{ item.question | escape }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</details>
+<dialog id="highlights" aria-labelledby="highlights-title">
+  <header>
+    <h2 id="highlights-title">重点浏览</h2>
+    <span>点击观点，跳至原文</span>
+    <form method="dialog">
+      <button type="submit" aria-label="关闭重点浏览" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+  </header>
+  <div class="highlight-list"></div>
+</dialog>
+<div class="copy-status" role="status" aria-live="polite"></div>
+<template id="copy-link-control">
+  <button type="button" class="copy-section" title="复制本节链接">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="m10 14 4-4m-2-4 2-2a4.3 4.3 0 0 1 6 6l-4 4a4.3 4.3 0 0 1-5.5.5M12 18l-2 2a4.3 4.3 0 1 1-6-6l4-4a4.3 4.3 0 0 1 5.5-.5"/>
+    </svg>
+  </button>
+</template>

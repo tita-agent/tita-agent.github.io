@@ -3,7 +3,12 @@ layout: default
 ---
 <link rel="stylesheet" href="/assets/jepa/reader/reader.css?v=3">
 <script defer src="/assets/jepa/reader/reader.js"></script>
-<article class="longform" id="story">
+{% if page.dialogue_map %}
+<link rel="stylesheet" href="/assets/ai-and-bargaining-power/article.css">
+<link rel="stylesheet" href="/assets/ai-and-bargaining-power/dialogue.css?v=2">
+<script defer src="/assets/ai-and-bargaining-power/dialogue.js"></script>
+{% endif %}
+<article class="longform{% if page.dialogue_map %} dialogue{% endif %}" id="story">
   <div class="read-progress" aria-hidden="true"></div>
   <header class="story-head">
     <div class="story-intro">
@@ -24,6 +29,7 @@ layout: default
     </div>
   </header>
 
+  {% if page.dialogue_map %}{% include dialogue-guide.html %}{% endif %}
   <div class="story-grid" id="intro">
     <aside class="reading-rail" aria-label="文章导航">
       <div class="contents-label">
@@ -41,10 +47,21 @@ layout: default
         {% for section in sections offset:1 %}
         {% assign anchor = section | split: '"' | first %}
         {% assign heading = section | split: '</h2>' | first | prepend: '<h2 id="' | strip_html | strip %}
-        <li><a href="#{{ anchor | escape }}"><span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ heading | escape_once }}</a></li>
+        <li>
+          <a href="#{{ anchor | escape }}"><span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ heading | escape_once }}</a>
+          {% if page.dialogue_map %}
+          <small class="chapter-time">{{ section | prepend: '<h2 id="' | strip_html | strip | size | plus: 200 | divided_by: 400 | at_least: 1 }} 分钟</small>
+          {% endif %}
+        </li>
         {% endfor %}
       </ol>
       <div class="reader-tools">
+        {% if page.dialogue_map %}
+        <button type="button" class="open-highlights" aria-haspopup="dialog" aria-controls="highlights" aria-label="重点浏览" title="重点浏览">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m13 4 7 7m-9 6 10-10a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L7 13l-1 5zm-5 1-3 3h5l1-3M13 21h8"/></svg>
+          <span>重点<span>浏览</span></span>
+        </button>
+        {% endif %}
         <button class="settings-trigger" type="button" aria-haspopup="dialog" aria-label="阅读设置" title="阅读设置"><b aria-hidden="true">Aa</b><span>阅读设置</span></button>
         <a href="#story" class="jump-top" aria-label="回到顶部" title="回到顶部"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V6m-7 7 7-7 7 7M5 2h14"/></svg></a>
       </div>
