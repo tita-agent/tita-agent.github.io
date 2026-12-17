@@ -29,6 +29,7 @@ layout: default
         <b><img src="/assets/icon.svg" width="23" height="23" alt="">{{ site.author | escape }}</b>
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time>
         <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>{{ page.content | strip_html | strip | size | plus: 399 | divided_by: 400 | at_least: 1 }} 分钟阅读</span>
+        {% include reading-count.html %}
       </div>
       {% include tags.html show_series=true %}
     </div>

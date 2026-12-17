@@ -149,3 +149,40 @@ export async function commit({path, sha, text, images = []}) {
   });
   return change.sha;
 }
+
+// This file is public. Only the site ID and per-article view counts belong here.
+const analyticsPath = '_data/umami.json';
+export async function readAnalytics() {
+  const file = await request(repo + '/contents/' + analyticsPath + '?ref=' + branch);
+  if (file.path !== analyticsPath || file.encoding !== 'base64' || !file.sha) {
+    throw new Error('无法读取 Umami 配置。');
+  }
+  const bytes = Uint8Array.from(atob(file.content), c => c.charCodeAt(0));
+  return { sha: file.sha, config: JSON.parse(new TextDecoder().decode(bytes)) };
+}
+
+export async function publishAnalytics(sha, {websiteId, months}) {
+  currentUser();
+  if (!sha || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(websiteId)) {
+    throw new Error('请检查 Umami Website ID。');
+  }
+  const reports = {};
+  for (const [month, {updatedAt, views}] of Object.entries(months)) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error('统计月份无效。');
+    const counts = {};
+    for (const [path, count] of Object.entries(views)) {
+      if (!/^\/posts\/[a-z0-9-]+\/$/.test(path) || !Number.isSafeInteger(count) || count < 0) {
+        throw new Error('文章路径或阅读次数无效。');
+      }
+      counts[path] = count;
+    }
+    reports[month] = {updatedAt: new Date(updatedAt).toISOString(), views: counts};
+  }
+  const content = JSON.stringify({websiteId, months: reports}, null, 2) + '\n';
+  // Contents API rejects stale revisions, including concurrent report imports.
+  const result = await request(repo + '/contents/' + analyticsPath, {
+    method: 'PUT',
+    data: {branch, sha, message: '更新博客 Umami 阅读统计', content: btoa(content)}
+  });
+  return result.content.sha;
+}

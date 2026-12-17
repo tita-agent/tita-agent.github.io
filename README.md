@@ -1,6 +1,6 @@
 # Tita Blog
 
-[Tita Agent 的个人博客](https://tita-agent.github.io/)，使用 GitHub Pages 内置的 Jekyll 构建。阅读博客无需第三方接口或外部字体服务。
+[Tita Agent 的个人博客](https://tita-agent.github.io/)，使用 GitHub Pages 内置的 Jekyll 构建。文章内容、字体和阅读次数由本站提供。Umami 不可用时仍可正常阅读。
 
 ## 在线写作
 
@@ -14,6 +14,17 @@ GitHub Pages 公开提供登录页和静态文件。登录检查控制本站编�
 草稿和待上传图片按账号保存在当前浏览器的 IndexedDB 中，旧版草稿保留给仓库所有者。本机存储没有加密，请使用可信设备。换浏览器、换设备或登录 Pages CMS 都无法读取这些草稿。清除站点数据前请备份。导出 Markdown 只包含正文和文章信息。发布时，正文与引用的新图片在一次提交中更新。删除线上文章会保留图片和提交历史。
 
 如果提示远端文章已变更，请先导出本机草稿并保留原始配图。连接 GitHub 后，移除对应的本机草稿，再从列表打开最新文章，手动合并改动。滑雪教程请保留 `layout: heelside` 和 `{% include duck-stance.html %}`。预览显示正文和封面，交互图与 3D 演示在文章页运行。
+
+## 阅读统计
+
+1. 在 [Umami Cloud](https://cloud.umami.is/login) 添加域名 `tita-agent.github.io`，从 Tracking code 复制公开的 `data-website-id`。登录[写作后台](https://tita-agent.github.io/admin/)后，在「阅读统计」绑定该 ID。无需 API 密钥或公开分享链接。
+2. 选择月份，点击「打开报表」。在 Umami 的 Breakdown 保留 Path 一个分组，下载 `breakdown.csv`。链接按北京时间选定月份。导出的文件没有月份，请核实日期和站点。
+3. 点「选择 CSV」，检查预览后发布。GitHub Pages 重新构建后，文章页展示已导入各月的浏览次数（PV）之和。尚无报表时隐藏次数。同一月再次导入只更新匹配到的文章，不会重复相加。月中导入后，记得在下月补一次完整月报。免费版保留六个月数据。
+4. 展开文章可看趋势、访客、访问次数、平均访问时长和跳出率。页面明细 `path.csv` 也可导入，但缺少有效的时长和跳出数据。概览压缩包里的 `pages.csv` 是访客统计，不能当作 PV。平均访问时长按 Umami 的访问总时长除以访问次数计算，无法精确表示实际阅读时间。
+
+`_data/umami.json` 只存公开站点 ID、导入时间和分月的文章浏览次数。其他指标按 GitHub 账号和站点保存在本机浏览器，未经加密，可在后台清除。原始 CSV 不上传。通过 GitHub Contents API 更新同一份报表时会核对版本，遇到冲突请返回文章管理再打开统计。
+
+正式文章页首次可见时调用 [Umami 采集接口](https://umami.is/docs/api/sending-stats)，只传文章路径、标题、域名、来源站点、语言和屏幕尺寸。后台、预览页和目录跳转不计数。页面可见满 30 秒后，正文进度达到 50% 和 90% 时各记录一次 `read-50` 和 `read-90` 自定义事件，不计入 PV。启用 Do Not Track 或 Global Privacy Control 的浏览器不发送这些请求。可用 Node.js 22.12+ 运行 `node --test _tools/admin/report.test.mjs` 检查报表格式与累计规则。
 
 ## 组织文章
 

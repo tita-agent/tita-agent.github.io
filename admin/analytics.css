@@ -1,0 +1,99 @@
+.library-actions,#statsTools,.bind-row,.import-row,.import-buttons,.stats-summary,.post-report a {display:flex;align-items:center;gap:12px}
+.library-actions .button {min-height:46px;border-radius:12px}
+#analytics {padding:24px 0 74px}
+#analytics .heading {margin:16px 0 26px;gap:15px}
+#analytics h1:focus {outline:none}
+#analytics h2 {font-size:19px;margin-bottom:9px}
+#analytics h3 {font-size:15px;letter-spacing:0;margin-bottom:14px}
+#analytics p,#analytics small {color:var(--muted);font-size:14px;line-height:1.85}
+#analytics select,#siteIdentifier {min-width:0;background:var(--field);border:1px solid var(--line);border-radius:11px;font:inherit;padding:0 14px;min-height:46px}
+#analytics .button .icon {width:16px}
+#statsMessage {margin:0 0 18px;padding:10px 16px;border-radius:11px}
+#analytics #statsMessage:not(.error) {color:var(--accent);background:var(--tint)}
+#analytics #statsMessage.error {color:#a71930}
+.stats-panel {border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);background:var(--surface);overflow:hidden}
+.setup,#importPanel {margin-bottom:22px;padding:24px 28px}
+.setup {max-width:720px}
+.setup label {display:block;margin:25px 0 8px;font-weight:600}
+#siteIdentifier {flex:1}
+.bind-row {margin-bottom:10px}
+.bind-row .button {min-height:46px}
+.import-row,#confirmBox {justify-content:space-between;gap:16px}
+.import-buttons {flex:none;gap:9px}
+#importPanel .import-buttons:first-of-type {margin-top:8px}
+#confirmBox {border-top:1px solid var(--line);padding-top:16px;margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center}
+#confirmBox .import-buttons {grid-column:2;grid-row:1/3}
+#analytics #previewNote {color:var(--accent);font-weight:600}
+#confirmBox label {display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+#correctMonth {height:17px;width:17px;margin:0;accent-color:var(--accent);flex:none}
+#publishViews:disabled {cursor:default}
+.stats-summary {padding:27px 30px;gap:6%}
+.stats-summary strong {display:block;font-size:31px;line-height:1.3;letter-spacing:-.04em;font-weight:650;margin-top:4px}
+#periodTotal {color:var(--accent)}
+#analytics #asOf {margin-left:auto;align-self:flex-end;color:var(--dim);font-size:13px}
+.stats-head,.stats-post summary {display:grid;grid-template-columns:minmax(0,1fr) repeat(3,13%) 20px;gap:14px;align-items:center;padding:19px 30px}
+.stats-head {background:var(--soft);font-size:13px;color:var(--muted);padding-block:11px}
+.stats-post+.stats-post {border-top:1px solid var(--line)}
+.stats-post summary {list-style:none;cursor:pointer;font-size:16px;font-weight:550}
+.stats-post summary::-webkit-details-marker {display:none}
+.stats-post summary:hover,.stats-post[open] summary {color:var(--accent);background:var(--tint)}
+.stats-post summary:focus-visible {outline-offset:-4px}
+.stats-post .icon {width:16px;height:16px}
+.stats-post[open] summary .icon {transform:rotate(180deg)}
+.stats-head span:not(:first-child),.report-value {text-align:right}
+.report-name {overflow-wrap:anywhere}
+.report-value b, .post-report dd {font-weight:600;font-variant-numeric:tabular-nums}
+.report-value small {display:none}
+.post-report {display:grid;grid-template-columns:1.15fr 1fr;gap:7%;padding:22px 30px 26px;font-size:14px}
+.post-report dl,.monthly-bars>div {display:grid;align-items:center;gap:8px 14px}
+.post-report dl {grid-template-columns:1fr auto;margin:0 0 19px}
+.post-report dt,.monthly-bars>div {color:var(--muted)}
+.post-report dd,.monthly-bars span {text-align:right;color:var(--ink);margin:0}
+.post-report a {gap:4px;font-size:13px}
+.monthly-bars {display:grid;gap:5px}
+.monthly-bars>div {grid-template-columns:65px 1fr 62px;font-size:13px;font-variant-numeric:tabular-nums}
+.monthly-bars progress {appearance:none;width:100%;min-width:0;border:none;border-radius:8px;overflow:hidden;background:var(--soft);height:8px;color:var(--accent)}
+.monthly-bars progress::-webkit-progress-bar {background:var(--soft)}
+.monthly-bars progress::-webkit-progress-value {border-radius:8px;background:var(--accent)}
+.monthly-bars progress::-moz-progress-bar {border-radius:8px;background:var(--accent)}
+#analytics .stats-foot {font-size:13px;margin-top:16px}
+#analytics .stats-foot+.stats-foot {margin-top:3px}
+@media(max-width:900px){
+  #confirmBox {display:flex;align-items:flex-start;flex-direction:column}
+  .import-row {flex-direction:column;align-items:flex-start}
+  .stats-summary {gap:5%;align-items:flex-start;flex-wrap:wrap}
+  #analytics #asOf {width:100%;margin-top:10px}
+}
+@media(max-width:720px){
+  .library-actions,#statsTools,.bind-row {gap:8px}
+  .library-actions .button,#statsTools .button {min-height:42px;padding:0 12px;font-size:14px;gap:5px}
+  #analytics {padding-top:14px}
+  #analytics .heading,.bind-row {align-items:stretch;flex-direction:column}
+  #analytics .heading {margin:10px 0 18px}
+  #statsTools {justify-content:space-between}
+  #analytics select {min-height:42px}
+  #siteIdentifier {font-size:16px}
+  .stats-panel {border-radius:15px}
+  #importPanel,.setup,.stats-summary,.stats-post summary,.post-report {padding:18px 16px}
+  .stats-head {display:none}
+  .stats-summary {gap:8px;justify-content:space-between;border-bottom:1px solid var(--line)}
+  .stats-summary strong {font-size:23px}
+  #analytics .stats-summary small,#analytics .report-value small {font-size:12px}
+  #analytics #asOf {margin-top:2px}
+  .stats-post summary {grid-template-columns:1fr 1fr 1fr 16px;gap:11px 7px;font-size:15px}
+  .report-name {grid-column:1/4}
+  .stats-post summary .icon {grid-area:1/4}
+  .report-value {grid-row:2;text-align:left}
+  .report-value small {display:block;font-weight:400}
+  .post-report {grid-template-columns:1fr;gap:20px}
+  .import-buttons .button {padding-inline:12px}
+}
+@media(max-width:435px){
+  #library .heading {flex-wrap:wrap;gap:12px}
+  .library-actions .button .icon {display:none}
+  #library .heading h1 {font-size:24px}
+  .library-actions .button,#library .heading .main {padding-inline:10px;font-size:13px}
+  #analytics .stats-summary strong {font-size:20px}
+  .stats-summary {gap:5px;padding:14px 12px}
+  .import-buttons {flex-wrap:wrap}
+}

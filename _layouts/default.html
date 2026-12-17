@@ -21,6 +21,9 @@
   </script>
   <link rel="stylesheet" href="/assets/blog.css?v=3">
   <script defer src="/assets/blog.js?v=2"></script>
+  {% if page.collection == 'posts' and site.data.umami.websiteId != empty %}
+  <script defer src="/assets/umami.js" data-website-id="{{ site.data.umami.websiteId | escape }}" data-path="{{ page.url | escape }}"></script>
+  {% endif %}
   {% if page.layout == 'heelside' %}
   <link rel="stylesheet" href="/assets/heelside/lesson.css">
   <script type="module" src="/assets/heelside/lesson.js"></script>

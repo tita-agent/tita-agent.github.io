@@ -83,6 +83,12 @@ el('identity').textContent = user.login + ' · tita-agent.github.io / main';
 el('account').onclick = el('help').onclick = () => modal('auth');
 el('logout').onclick = () => github.disconnect();
 
+el('readership').onclick = () => action(el('readership'), async () => {
+  const { openAnalytics } = await import('./analytics.js');
+  if (closed) return;
+  await openAnalytics(el('analytics'), el('library'));
+});
+
 // The authenticated main tree is authoritative. Public search metadata is
 // only for display, and never used as editable Markdown or a revision id.
 async function syncFiles() {

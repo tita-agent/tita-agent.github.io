@@ -1,0 +1,17 @@
+{% if page.collection == 'posts' and site.data.umami.websiteId != empty %}
+  {% assign total_views = 0 %}
+  {% assign has_report = false %}
+  {% assign last_import = '' %}
+  {% for pair in site.data.umami.months %}
+    {% assign report = pair[1] %}
+    {% assign views = report.views[page.url] %}
+    {% if views != nil %}
+      {% assign has_report = true %}
+      {% assign total_views = total_views | plus: views %}
+      {% if report.updatedAt > last_import %}{% assign last_import = report.updatedAt %}{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if has_report %}
+  <span class="readtime reading-count" title="Umami 报表累计浏览次数，更新于 {{ last_import | date: '%Y-%m-%d' }}。重复打开会重复计数。"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>{{ total_views }} 次阅读</span>
+  {% endif %}
+{% endif %}

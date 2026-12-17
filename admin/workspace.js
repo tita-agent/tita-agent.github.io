@@ -27,7 +27,10 @@ export default `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" cla
   <section id="library">
     <div class="heading">
       <h1>文章管理</h1>
+      <div class="library-actions">
+      <button class="button" id="readership"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-6" stroke-width="3"/></svg>阅读统计</button>
       <button class="button main" id="create"><svg class="icon"><use href="#add"/></svg>写文章</button>
+      </div>
     </div>
     <div class="filters">
       <div class="tabs" role="group" aria-label="筛选文章">
@@ -45,6 +48,7 @@ export default `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" cla
     </div>
   </section>
 
+  <section id="analytics" hidden aria-label="阅读统计"></section>
   <section id="editor" hidden>
     <div class="editbar">
       <button id="back" class="plain"><svg class="icon"><use href="#left"/></svg>文章列表</button>
