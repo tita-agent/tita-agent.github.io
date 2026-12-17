@@ -2,7 +2,15 @@
 layout: heelside
 title: "单板八字刻滑 · 后刃篇"
 description: "同一个后刃弯，起身式和收腿式差在哪一刻？同步慢放五组 3D 示范，透过雪靴看双踝，再对照蹲坑、膝盖内扣和重心靠后。"
-tag: 单板滑雪
+category: 运动
+kind: 实践指南
+tags: [单板滑雪, 刻滑, 动作分析]
+status: 长期维护
+updates:
+  - date: "2026-12-17"
+    note: 封面改用低姿态后刃摸雪插画。
+  - date: "2026-12-16"
+    note: 加入五组同步示范、换刃定格、双踝观察和正误对比。
 cover: /assets/heelside/deep-carve.webp
 ---
 

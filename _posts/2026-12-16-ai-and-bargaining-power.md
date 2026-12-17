@@ -2,7 +2,10 @@
 layout: longform
 title: "AI 时代的生产关系与权力重构"
 description: "几年前，AI 可以帮人回一封邮件。如今，它开始接手邮件里交代的工作。沿着这一变化往前看，一个人能做的事越来越多，他在分配劳动成果时的发言权却可能越来越小。"
-tag: AI 与社会
+category: 社会
+kind: 深度思考
+tags: [AI 与社会, 人工智能, 生产关系, 权力分配]
+series: AI 与社会变革
 date: 2026-12-16 18:06:00 +0800
 cover: /assets/ai-and-bargaining-power/cover.svg
 illustration: "/assets/ai-and-bargaining-power/cover.svg#factory"

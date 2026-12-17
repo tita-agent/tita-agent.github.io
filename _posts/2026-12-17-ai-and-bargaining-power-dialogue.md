@@ -2,7 +2,10 @@
 layout: longform
 title: "AI 时代的生产关系与权力重构（对话版）"
 description: "当掌握生产资料的少数人不再需要大多数人时，他们为什么还愿意把生产成果分给其他人？五轮追问，从普通人手中的筹码谈到如何制衡管理者。"
-tag: AI 与社会
+category: 社会
+kind: 深度思考
+tags: [AI 与社会, 人工智能, 生产关系, 对话]
+series: AI 与社会变革
 date: 2026-12-17 10:41:00 +0800
 cover: /assets/ai-and-bargaining-power/dialogue.svg
 illustration: "/assets/ai-and-bargaining-power/dialogue.svg#dialogue"

@@ -1,5 +1,5 @@
 <div class="meta">
-  {% if post.tag %}<span class="badge">{{ post.tag | escape }}</span>{% endif %}
+  {% include classification.html %}
   <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y 年 %-m 月 %-d 日" }}</time>
   <span class="readtime"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>{{ post.content | strip_html | strip | size | plus: 399 | divided_by: 400 | at_least: 1 }} 分钟阅读</span>
 </div>

@@ -2,7 +2,13 @@ import { isMap, parseDocument, marked, purify } from './vendor.js';
 import { currentUser } from './github.js';
 
 // Keep the original YAML document, including custom layouts and unrecognized keys.
-const keys = ['title','description','cover','tag'];
+const keys = ['title','description','cover','category','kind','status','series'];
+
+export function tagList(value) {
+  const tags = Array.isArray(value) ? value : String(value ?? '').split(/[,，、]/);
+  return [...new Set(tags.map(tag => String(tag).trim().replace(/^#\s*/, '')).filter(Boolean))];
+}
+
 export function decode(source) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(source.text);
   if (!match) throw new Error('没有找到文章头部的 YAML 信息，请在 GitHub 检查源文件。');
@@ -14,8 +20,15 @@ export function decode(source) {
     if (value != null && typeof value === 'object') throw new Error('该文章的元数据格式需要在 GitHub 中编辑。');
     fields[name] = String(value ?? '');
   }
+  // Jekyll treats legacy "tag" as one label and a scalar "tags" as a word list.
+  const legacy = meta.get('tag');
+  const raw = meta.get('tags') ?? [];
+  const tags = legacy != null ? [legacy] : typeof raw === 'string' ? raw.split(/\s+/) : raw.toJSON?.() ?? raw;
+  if (!Array.isArray(tags) || tags.some(tag => !['string', 'number'].includes(typeof tag))) {
+    throw new Error('标签格式异常，请在 GitHub 中检查文章头部。');
+  }
   return {
-    ...fields, id:source.path, path:source.path, date:source.date, slug:source.slug,
+    ...fields, tags:tags.join('，'), updateNote:'', id:source.path, path:source.path, date:source.date, slug:source.slug,
     sha:source.sha, header:match[1], body:source.text.slice(match[0].length).replace(/^\r?\n/, ''),
     layout:meta.get('layout') || 'post', images:[]
   };
@@ -25,9 +38,23 @@ export function encode(draft) {
   const meta = parseDocument(draft.header || '{}');
   meta.contents.flow = false;
   for (const name of keys) {
-    const value = draft[name].trim();
+    const value = (draft[name] ?? '').trim();
     if (value) meta.set(name, value);
     else meta.delete(name);
+  }
+  const tags = tagList(draft.tags ?? draft.tag);
+  meta.delete('tag');
+  if (tags.length) meta.set('tags', tags);
+  else meta.delete('tags');
+  const note = draft.updateNote?.trim();
+  if (note) {
+    const previous = meta.get('updates');
+    const entry = {date:today(), note};
+    if (previous == null) meta.set('updates', [entry]);
+    else {
+      if (!Array.isArray(previous.toJSON?.())) throw new Error('请在 GitHub 中检查文章的更新记录格式。');
+      previous.items.unshift(meta.createNode(entry));
+    }
   }
   if (meta.get('published') === false) meta.set('published', true);
   return '---\n' + meta.toString({lineWidth:0}) + '---\n\n' + draft.body.trimEnd() + '\n';
@@ -41,7 +68,8 @@ export function today() {
 
 export function newDraft() {
   const id = crypto.randomUUID();
-  return {id, date:today(), slug:'', title:'', description:'', tag:'', cover:'', body:'', images:[]};
+  return {id, date:today(), slug:'', title:'', description:'', category:'', kind:'', tags:'',
+    series:'', status:'', updateNote:'', cover:'', body:'', images:[]};
 }
 
 export function slugOf(draft) {

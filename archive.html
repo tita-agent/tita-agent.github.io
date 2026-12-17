@@ -9,12 +9,14 @@ permalink: /archive/
   {% for group in groups %}
   <h2>{{ group.name }}</h2>
   {% for post in group.items %}
-  <a class="item" href="{{ post.url }}">
+  <article class="item">
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
-    <strong>{{ post.title | escape }}</strong>
-    {% if post.tag %}<span class="badge">{{ post.tag | escape }}</span>{% endif %}
+    <div>
+      <h3><a class="entry-link" href="{{ post.url | escape }}">{{ post.title | escape }}</a></h3>
+      <div class="meta">{% include classification.html %}{% include tags.html %}</div>
+    </div>
     <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-  </a>
+  </article>
   {% endfor %}
   {% endfor %}
 </div>

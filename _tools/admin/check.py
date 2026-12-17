@@ -103,17 +103,52 @@ def verify(page, github):
             const git = await import('/admin/github.js');
             const article = await import('/admin/article.js');
             const file = await git.readPost(path);
-            return {sha: file.sha, text: file.text, rendered: article.encode(article.decode(file))};
+            const draft = article.decode(file);
+            const rendered = article.encode(draft);
+            const saved = article.decode({...file, text:rendered});
+            for (const key of ['category','kind','tags','series','status','layout']) {
+                if (saved[key] !== draft[key]) throw Error('Lost field ' + key);
+            }
+            return {sha: file.sha, text: file.text, rendered};
         }""", path)
         assert result['sha'] == blob_id(data) and result['text'].encode() == data
         if b'layout: heelside' in data:
             assert 'layout: heelside' in result['rendered']
             assert '{% include duck-stance.html %}' in result['rendered']
 
+    # A legacy single label can contain spaces. Repeated exports must not duplicate updates.
+    saved = page.evaluate(r"""async () => {
+        const article = await import('/admin/article.js');
+        const { parseDocument } = await import('/admin/vendor.js');
+        const draft = article.decode({text:'---\ntag: AI 与社会\ncustom: value\nupdates:\n  - note: 旧记录\n---\n内容'});
+        draft.tags += '，摄影, #摄影、C++，C#';
+        draft.updateNote = '新增图片';
+        article.encode(draft);
+        const meta = parseDocument(article.encode(draft).split('---')[1]).toJS();
+        draft.tags = '';
+        const cleared = parseDocument(article.encode(draft).split('---')[1]).toJS();
+        return {meta, cleared, today:article.today()};
+    }""")
+    assert saved['meta']['tags'] == ['AI 与社会', '摄影', 'C++', 'C#']
+    assert 'tag' not in saved['meta'] and 'tags' not in saved['cleared']
+    assert saved['meta']['custom'] == 'value'
+    assert saved['meta']['updates'] == [dict(date=saved['today'], note='新增图片'), dict(note='旧记录')]
+
     page.click('#create')
     page.fill('#title', '草稿测试')
     page.fill('#body', '## 标题\n\n**预览**\n')
     expect(page.locator('#previewBody strong')).to_have_text('预览')
+    page.click('#settingsButton')
+    expect(page.locator('#categories option[value="潜水"]')).to_have_count(1)
+    expect(page.locator('#kinds option[value="论文导读"]')).to_have_count(1)
+    page.fill('#category', '摄影')
+    page.fill('#kind', '技术分析')
+    page.fill('#tags', '微距，水下摄影')
+    page.fill('#series', '潜水摄影')
+    page.select_option('#status', '长期维护')
+    page.fill('#updateNote', '更新光圈说明')
+    page.click('#later')
+    expect(page.locator('#previewMeta')).to_contain_text('摄影 · 技术分析 · 潜水摄影 · 长期维护 · #微距 #水下摄影')
     page.locator('#body').press('Control+End')
     page.locator('#inlineFile').set_input_files(ROOT / 'assets/share.png')
     expect(page.locator('#mediaCount')).to_contain_text('1 张')
@@ -138,6 +173,9 @@ def verify(page, github):
     signed_out()
     sign_in()
     page.click('[data-filter=draft]')
+    page.fill('#query', '微距')
+    expect(page.locator('.is-draft')).to_have_count(1)
+    page.fill('#query', '')
     page.click('.is-draft .modify')
     expect(page.locator('#title')).to_have_value('草稿测试')
     page.click('button[data-mode=preview]')
@@ -146,6 +184,14 @@ def verify(page, github):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#publish')
     expect(page.locator('#metadata')).to_be_visible()
+    for key, value in dict(category='摄影', kind='技术分析', tags='微距，水下摄影',
+                           series='潜水摄影', status='长期维护', updateNote='更新光圈说明').items():
+        expect(page.locator('#' + key)).to_have_value(value)
+    assert page.locator('#metadata').evaluate('dialog => dialog.scrollWidth <= dialog.clientWidth')
+    expect(page.locator('#confirmText')).to_be_in_viewport()
+    expect(page.locator('#confirmPublish')).to_be_in_viewport()
+    page.locator('#cover').scroll_into_view_if_needed()
+    expect(page.locator('#confirmPublish')).to_be_in_viewport()
     page.keyboard.press('Escape')
     page.click('#back')
     page.click('.is-draft .remove')
@@ -181,4 +227,4 @@ with sync_playwright() as p:
     verify(page, github)
     assert not errors, errors
     browser.close()
-    print('OK – guest isolation, permissions, articles, drafts, mobile, logout and revocation.')
+    print('OK – permissions, articles, classification, updates, drafts, mobile, logout and revocation.')

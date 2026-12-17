@@ -1,0 +1,10 @@
+{% if page.updates.size > 0 %}
+<details class="updates">
+  <summary>更新记录 <time datetime="{{ page.updates.first.date | date: '%Y-%m-%d' }}">最近更新于 {{ page.updates.first.date | date: '%Y 年 %-m 月 %-d 日' }}</time></summary>
+  <ol>
+    {% for change in page.updates %}
+    <li><time datetime="{{ change.date | date: '%Y-%m-%d' }}">{{ change.date | date: '%Y-%m-%d' }}</time>{{ change.note | escape }}</li>
+    {% endfor %}
+  </ol>
+</details>
+{% endif %}

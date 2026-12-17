@@ -16,17 +16,7 @@ layout: default
 <section id="latest" aria-labelledby="recent">
   <div class="section-head">
     <h2 id="recent">最新文章</h2>
-    <a class="link" href="/archive/">查看归档 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="link" id="all-posts" href="/categories/"><span>全部分类</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
-  {% for post in site.posts limit:6 %}
-  <a class="entry" href="{{ post.url }}">
-    {% if post.cover %}<div class="cover"><img src="{{ post.cover | escape }}" width="600" height="340" alt=""></div>{% endif %}
-    <div class="summary">
-      {% include meta.html %}
-      <h3>{{ post.title | escape }}</h3>
-      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 110 | escape }}</p>
-    </div>
-    <span class="open"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-  </a>
-  {% endfor %}
+  {% include catalog.html home=true %}
 </section>

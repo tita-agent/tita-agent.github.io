@@ -2,15 +2,16 @@ import * as github from './github.js';
 import workspace from './workspace.js';
 import {
   listDrafts, saveDraft, forgetDraft, today, slugOf, filename, newDraft, decode, encode,
-  attachment, attached, localImage, preview
+  attachment, attached, localImage, preview, tagList
 } from './article.js';
 
 const el = id => document.getElementById(id);
 const all = selector => document.querySelectorAll(selector);
 const user = github.currentUser();
 el('workspace').innerHTML = workspace;
+el('status').append(el('status-options').content.cloneNode(true));
 const narrow = matchMedia('(max-width:720px)');
-const editorFields = ['title','body','description','tag','date','slug','cover'];
+const editorFields = ['title','body','description','category','kind','tags','series','status','updateNote','date','slug','cover'];
 const textBody = el('body');
 const urls = new Map();
 let articles = [], drafts = [], draft;
@@ -94,9 +95,18 @@ async function syncFiles() {
   articles = files.map(file => {
     const url = '/posts/' + file.slug + '/';
     const post = publicPosts.get(url);
-    return post ? {...file, url, title:post.title, tag:post.tag, cover:post.cover}
+    return post ? {...file, url, title:post.title, ...classification(post), cover:post.cover}
       : {...file, pending:true, title:file.slug};
   }).sort((a,b) => b.date.localeCompare(a.date));
+}
+
+function classification(item) {
+  const {category, kind, series, status} = item;
+  return {category, kind, series, status, tags:tagList(item.tags ?? item.tag)};
+}
+function labels(item) {
+  const {category, kind, series, status, tags} = classification(item);
+  return [category, kind, series, status, tags.map(tag => '#' + tag).join(' ')].filter(Boolean).join(' · ');
 }
 
 function imageURL(path) {
@@ -127,7 +137,8 @@ function renderLibrary() {
   for (const item of entries) {
     const local = !!item.id;
     if (filter !== 'all' && local !== (filter === 'draft')) continue;
-    if (query && ![item.title, item.tag, item.slug].join(' ').toLowerCase().includes(query)) continue;
+    const info = labels(item);
+    if (query && ![item.title, info, item.slug].join(' ').toLowerCase().includes(query)) continue;
     const row = el('row').content.firstElementChild.cloneNode(true);
     const find = selector => row.querySelector(selector);
     row.classList.toggle('is-draft', local);
@@ -143,8 +154,8 @@ function renderLibrary() {
     const title = item.title || '未命名文章';
     find('.openArticle').textContent = title;
     find('.state').textContent = local ? '本机草稿' : item.pending ? '仓库文件' : '已发布';
-    find('.tag').textContent = item.tag || '';
-    find('.tag').hidden = !item.tag;
+    find('.tag').textContent = info;
+    find('.tag').hidden = !info;
     find('time').textContent = local ? new Date(item.updated).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}) : item.date;
     if (item.url?.startsWith('/posts/')) find('a').href = item.url;
     else find('a').hidden = true;
@@ -211,9 +222,14 @@ narrow.addEventListener('change', () => setMode(narrow.matches ? 'write' : 'spli
 function startEditor(data) {
   clearURLs();
   draft = data;
+  draft.tags = tagList(draft.tags ?? draft.tag).join('，');
+  delete draft.tag;
   revision = savedRevision = 0;
   for (const img of draft.images) rememberImage(img);
-  for (const key of editorFields) el(key).value = draft[key];
+  if (draft.status && ![...el('status').options].some(option => option.value === draft.status)) {
+    el('status').add(new Option(draft.status, draft.status));
+  }
+  for (const key of editorFields) el(key).value = draft[key] ?? '';
   el('slug').readOnly = el('date').readOnly = !!draft.path;
   el('date').max = today();
   el('publish').textContent = draft.path ? '发布更新' : '发布文章';
@@ -232,7 +248,7 @@ el('create').onclick = () => { if (!busy) startEditor(newDraft()); };
 function renderPreview() {
   if (!draft) return;
   el('previewTitle').textContent = draft.title || '未命名文章';
-  el('previewMeta').textContent = [draft.tag,draft.date].filter(Boolean).join('   ·   ');
+  el('previewMeta').textContent = [labels(draft),draft.date].filter(Boolean).join('   ·   ');
   const cover = el('previewCover');
   const path = localImage(draft.cover) ? imageURL(draft.cover) : '';
   cover.hidden = !path;
@@ -403,6 +419,7 @@ function settings(publish) {
   if (publish) confirmation();
   else el('confirmText').textContent = '设置会随草稿保存在本机。发布后保留原网址。';
   modal('metadata');
+  el('metadata').querySelector('.settings-fields').scrollTop = 0;
 }
 el('settingsButton').onclick = () => settings(false);
 el('publish').onclick = () => {
@@ -426,7 +443,7 @@ el('confirmPublish').onclick = () => action(el('confirmPublish'),async () => {
   }
   const path = filename(draft);
   const images = attached(draft);
-  const fields = el('metadata').querySelectorAll('input,textarea,button');
+  const fields = el('metadata').querySelectorAll('input,textarea,select,button');
   fields.forEach(input => { input.disabled = true; });
   try {
     el('confirmPublish').textContent = '正在提交…';
@@ -437,7 +454,7 @@ el('confirmPublish').onclick = () => action(el('confirmPublish'),async () => {
       await forgetDraft(draft.id);
       drafts = drafts.filter(d => d.id !== draft.id);
     } catch { message += '本机旧草稿未清除。'; }
-    const row = {path,title:draft.title,tag:draft.tag,date:draft.date,cover:draft.cover,
+    const row = {path,title:draft.title,...classification(draft),date:draft.date,cover:draft.cover,
       images:images.filter(i => i.path === draft.cover),
       url:'/posts/' + slugOf(draft) + '/', pending:true};
     articles = [row, ...articles.filter(p => p.path !== path)];

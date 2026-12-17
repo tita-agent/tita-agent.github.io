@@ -1,0 +1,9 @@
+{% if post.category %}
+<a class="badge" href="/categories/?category={{ post.category | url_encode }}">{{ post.category | escape }}</a>
+{% endif %}
+{% if post.kind %}
+<a class="kind" href="/categories/?kind={{ post.kind | url_encode }}">{{ post.kind | escape }}</a>
+{% endif %}
+{% if post.status %}
+<a class="tracking" data-status="{{ post.status | escape }}" href="/categories/?status={{ post.status | url_encode }}">{{ post.status | escape }}</a>
+{% endif %}

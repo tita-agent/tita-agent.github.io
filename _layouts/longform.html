@@ -11,11 +11,12 @@ layout: default
 <article class="longform{% if page.dialogue_map %} dialogue{% endif %}" id="story">
   <div class="read-progress" aria-hidden="true"></div>
   <header class="story-head">
+    {% assign post = page %}
     <div class="story-intro">
       <div class="story-path">
         <a href="/#latest"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>文章列表</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ page.tag | escape }}</span>
+        {% if post.category or post.kind or post.status %}<span aria-hidden="true">/</span>{% endif %}
+        {% include classification.html %}
       </div>
       <h1>{{ page.title | escape | replace: "JEPA", '<span>JEPA</span>' }}</h1>
       <div class="story-meta">
@@ -23,6 +24,7 @@ layout: default
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time>
         <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>{{ page.content | strip_html | strip | size | plus: 399 | divided_by: 400 | at_least: 1 }} 分钟阅读</span>
       </div>
+      {% include tags.html show_series=true %}
     </div>
     <div class="story-art">
       <svg viewBox="90 50 1020 585" role="img" aria-label="{{ page.illustration_alt | escape }}"><use href="{{ page.illustration | escape }}"/></svg>
@@ -68,6 +70,7 @@ layout: default
     </aside>
     <div class="story-text">
       <div class="prose">{{ content }}</div>
+      {% include updates.html %}
       <div class="end">
         <a class="link" href="/archive/">查看归档 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <button id="share">复制文章链接</button>

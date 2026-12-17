@@ -4,7 +4,13 @@ illustration: "/assets/jepa/cover.svg?v=2#arm"
 illustration_alt: "机械臂将物体移向目标位置的示意图。"
 title: "孙俊涵的 JEPA 声明与技术争议"
 description: "孙俊涵在 X 上称已“彻底解决”JEPA，并承诺开源。Yann LeCun 表示还要看实验结果。已公开的两篇论文分别研究机器人动作规划和训练稳定性。"
-tag: 世界模型
+category: 科技
+kind: 事件追踪
+tags: [世界模型, JEPA, 人工智能]
+status: 持续追踪
+updates:
+  - date: "2026-12-16"
+    note: 补充事件时间线、原始出处和两篇论文的实验对照。
 date: 2026-12-16 16:57:00 +0800
 cover: /assets/jepa/cover.svg
 ---

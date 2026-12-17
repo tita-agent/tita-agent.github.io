@@ -6,8 +6,10 @@ layout: default
   <h1>{{ page.title | escape }}</h1>
   {% assign post = page %}
   {% include meta.html %}
+  {% include tags.html show_series=true %}
   {% if page.cover %}<img class="banner" src="{{ page.cover | escape }}" width="600" height="340" alt="">{% endif %}
   <div class="prose">{{ content }}</div>
+  {% include updates.html %}
   <div class="end">
     <a class="link" href="/archive/">查看归档 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     <button id="share">复制文章链接</button>

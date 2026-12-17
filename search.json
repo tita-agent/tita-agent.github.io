@@ -4,7 +4,12 @@ layout: null
 [{% for post in site.posts %}{
   "title": {{ post.title | jsonify }},
   "path": {{ post.url | jsonify }},
-  "tag": {{ post.tag | jsonify }},
+  "category": {{ post.category | jsonify }},
+  "kind": {{ post.kind | jsonify }},
+  "tag": {{ post.tags.first | jsonify }},
+  "tags": {{ post.tags | jsonify }},
+  "series": {{ post.series | jsonify }},
+  "status": {{ post.status | jsonify }},
   "cover": {{ post.cover | jsonify }},
-  "text": {{ post.content | strip_html | normalize_whitespace | append: ' ' | append: post.description | append: ' ' | append: post.tag | jsonify }}
+  "text": {{ post.content | strip_html | normalize_whitespace | append: ' ' | append: post.description | jsonify }}
 }{% unless forloop.last %},{% endunless %}{% endfor %}]

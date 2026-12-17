@@ -21,6 +21,7 @@ layout: default
       {% assign post = page %}
       {% include meta.html %}
       <h1>{{ page.title | escape }}</h1>
+      {% include tags.html show_series=true %}
     </div>
     <div class="lesson-files">
       <a class="link" id="openSchools" href="/assets/heelside/five-schools-silent.html" target="_blank" rel="noopener">独立打开<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
@@ -100,6 +101,7 @@ layout: default
 
   <div class="narrow lesson-text">
     <div class="prose">{{ content }}</div>
+    {% include updates.html %}
     <p class="credit">雪板与滑手由 <a href="https://github.com/wrong-nebula/sculta">Sculta</a> 建模，使用 Three.js 渲染。人体模型改编自 <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/">BodyParts3D</a>（© The Database Center for Life Science，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），经简化、调整比例和动画绑定。关节角度来自模型，肌群与压力仅作教学示意。</p>
     <div class="end">
       <a class="link" href="/#latest"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>返回文章列表</a>

@@ -15,13 +15,29 @@ content:
       template: "{year}-{month}-{day}-{primary}.md"
       field: create
     view:
-      fields: [title, tag, published]
+      fields: [title, category, kind, published]
       primary: title
-      search: [title, tag, description]
+      search: [title, category, kind, tags, series, description]
     fields:
       - { name: title, label: 标题, type: string, required: true }
       - { name: description, label: 摘要, type: text }
-      - { name: tag, label: 标签, type: string }
+      - { name: category, label: 领域, type: string, description: 科技、社会、运动、摄影、潜水、生活 }
+      - { name: kind, label: 类型, type: string, description: 事件追踪、长期观察、深度思考、技术分析、论文导读、实践指南、影像记录、潜水日志、随笔 }
+      - { name: tags, label: 标签, type: string, list: true }
+      - { name: series, label: 专题, type: string }
+      - name: status
+        label: 更新状态
+        type: select
+        options:
+          values: [持续追踪, 长期维护, 已归档]
+      - name: updates
+        label: 更新记录
+        description: 将最近的更新放在第一条。
+        type: object
+        list: true
+        fields:
+          - { name: date, label: 更新日期, type: string, description: YYYY-MM-DD, required: true }
+          - { name: note, label: 说明, type: text, required: true }
       - name: cover
         label: 封面路径
         type: string

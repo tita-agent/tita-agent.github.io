@@ -35,7 +35,7 @@ export default `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" cla
         <button data-filter="public" aria-pressed="false">已发布<span>0</span></button>
         <button data-filter="draft" aria-pressed="false">本机草稿<span>0</span></button>
       </div>
-      <label class="finder"><svg class="icon"><use href="#search"/></svg><input type="search" id="query" aria-label="搜索标题或标签" placeholder="搜索标题或标签"></label>
+      <label class="finder"><svg class="icon"><use href="#search"/></svg><input type="search" id="query" aria-label="搜索标题、分类或标签" placeholder="搜索标题、分类或标签"></label>
     </div>
     <p class="notice" id="notice" role="status" hidden></p>
     <div class="posts" id="posts" aria-live="polite"><p class="empty">正在读取文章…</p></div>
@@ -111,16 +111,27 @@ export default `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" cla
 </dialog>
 <dialog id="metadata" aria-labelledby="settingsTitle">
   <div class="dialog-head"><h2 id="settingsTitle">文章设置</h2><button class="dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
-  <label>摘要<textarea id="description" rows="2" placeholder="介绍一下这篇文章…" maxlength="500"></textarea></label>
-  <div class="pair">
-    <label>标签<input id="tag" maxlength="40" placeholder="如 随笔"></label>
-    <label>发布日期<input type="date" id="date"></label>
+  <div class="settings-fields">
+    <label>摘要<textarea id="description" rows="2" placeholder="介绍一下这篇文章…" maxlength="500"></textarea></label>
+    <div class="pair">
+      <label>领域<input id="category" list="categories" maxlength="40" placeholder="选择或输入领域"></label>
+      <label>类型<input id="kind" list="kinds" maxlength="40" placeholder="选择或输入类型"></label>
+    </div>
+    <label>标签<input id="tags" placeholder="多个标签用逗号分隔，如 水下摄影，微距"></label>
+    <div class="pair">
+      <label>专题<input id="series" list="series-options" maxlength="80" placeholder="选填"></label>
+      <label>更新状态<select id="status"><option value="">不标注</option></select></label>
+    </div>
+    <label>本次更新说明<input id="updateNote" placeholder="选填，自动注明日期并显示在文末"></label>
+    <div class="pair">
+      <label>发布日期<input type="date" id="date"></label>
+      <label>网址短名<input id="slug" maxlength="90" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <small id="permalink"></small>
+    <label>封面路径<input id="cover" placeholder="/assets/uploads/…"></label>
+    <input type="file" hidden id="coverFile" accept="image/png,image/jpeg,image/webp,image/gif">
+    <button class="plain text" id="chooseCover"><svg class="icon"><use href="#image"/></svg>选择封面图片</button>
   </div>
-  <label>网址短名<input id="slug" maxlength="90" autocomplete="off" spellcheck="false"></label>
-  <small id="permalink"></small>
-  <label>封面路径<input id="cover" placeholder="/assets/uploads/…"></label>
-  <input type="file" hidden id="coverFile" accept="image/png,image/jpeg,image/webp,image/gif">
-  <button class="plain text" id="chooseCover"><svg class="icon"><use href="#image"/></svg>选择封面图片</button>
   <p class="hint" id="confirmText"></p>
   <p class="error" role="alert" hidden></p>
   <div class="dialog-actions">

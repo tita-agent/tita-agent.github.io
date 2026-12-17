@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -49,5 +52,10 @@
   </main>
 </div>
 <div id="workspace" hidden></div>
+{% include catalog-values.html %}
+<datalist id="categories">{% for name in categories %}<option value="{{ name | escape }}"></option>{% endfor %}</datalist>
+<datalist id="kinds">{% for name in kinds %}<option value="{{ name | escape }}"></option>{% endfor %}</datalist>
+<datalist id="series-options">{% for name in series %}<option value="{{ name | escape }}"></option>{% endfor %}</datalist>
+<template id="status-options">{% for name in statuses %}<option>{{ name | escape }}</option>{% endfor %}</template>
 </body>
 </html>

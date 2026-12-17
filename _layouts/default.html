@@ -19,8 +19,8 @@
     try { document.documentElement.dataset.theme = localStorage.getItem("theme") || preferred; }
     catch { document.documentElement.dataset.theme = preferred; }
   </script>
-  <link rel="stylesheet" href="/assets/blog.css">
-  <script defer src="/assets/blog.js"></script>
+  <link rel="stylesheet" href="/assets/blog.css?v=2">
+  <script defer src="/assets/blog.js?v=2"></script>
   {% if page.layout == 'heelside' %}
   <link rel="stylesheet" href="/assets/heelside/lesson.css">
   <script type="module" src="/assets/heelside/lesson.js"></script>
@@ -34,6 +34,7 @@
       <a class="logo" href="/"><img src="/assets/icon.svg" width="36" height="36" alt="">{{ site.title }}</a>
       <nav aria-label="主导航">
         <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
+        <a href="/categories/" {% if page.url == '/categories/' %}aria-current="page"{% endif %}>分类</a>
         <a href="/archive/" {% if page.url == '/archive/' %}aria-current="page"{% endif %}>归档</a>
       </nav>
       <button class="find" aria-label="搜索文章" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
@@ -50,7 +51,7 @@
   <dialog id="finder" aria-label="搜索文章">
     <div class="query">
       <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
-      <input id="query" type="search" aria-label="搜索标题、标签或正文" placeholder="搜索标题、标签或正文" autocomplete="off" autofocus>
+      <input id="query" type="search" aria-label="搜索标题、分类、标签或正文" placeholder="搜索标题、分类、标签或正文" autocomplete="off" autofocus>
       <button type="button" aria-label="关闭搜索">关闭</button>
     </div>
     <div id="results" aria-live="polite"></div>

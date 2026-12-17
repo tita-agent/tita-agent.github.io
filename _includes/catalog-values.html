@@ -1,0 +1,7 @@
+{% assign used_categories = site.posts | map: 'category' | compact %}
+{% assign categories = site.data.catalog.categories | concat: used_categories | uniq %}
+{% assign kinds = site.posts | map: 'kind' | compact %}
+{% assign kinds = site.data.catalog.kinds | concat: kinds | uniq %}
+{% assign statuses = site.posts | map: 'status' | compact %}
+{% assign statuses = site.data.catalog.statuses | concat: statuses | uniq %}
+{% assign series = site.posts | map: 'series' | compact | uniq %}

@@ -1,7 +1,10 @@
 ---
 title: "Hello, World!"
 description: "这是一篇示例文章，用来预览博客的文字、引用和代码排版。"
-tag: Demo
+category: 生活
+kind: 随笔
+tags: [Demo]
+status: 已归档
 cover: /assets/flight.svg
 ---
 

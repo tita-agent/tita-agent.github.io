@@ -66,7 +66,7 @@ h1 {font-size:36px;letter-spacing:-.04em}
 .tabs button[aria-pressed=true] span {background:var(--tint)}
 .finder {background:var(--field);border:1px solid var(--line);border-radius:11px;padding:0 14px;color:var(--dim);gap:9px;width:250px}
 .finder input {outline:0;height:41px;min-width:0;flex:1;color:var(--ink);font-size:14px}
-.finder:focus-within,dialog input:focus,dialog textarea:focus {border-color:var(--accent);box-shadow:0 0 0 3px var(--tint);outline:0}
+.finder:focus-within,dialog input:focus,dialog textarea:focus,dialog select:focus {border-color:var(--accent);box-shadow:0 0 0 3px var(--tint);outline:0}
 .posts,#desk {border-radius:20px;border:1px solid var(--line);background:var(--surface);box-shadow:0 7px 26px #0a24420a,0 1px 2px #16315803;overflow:hidden}
 .row {gap:17px;padding:22px 26px}
 .row+.row {border-top:1px solid var(--line)}
@@ -77,6 +77,7 @@ h1 {font-size:36px;letter-spacing:-.04em}
 .row h2 {font-size:21px;letter-spacing:-.02em}
 .openArticle {display:block;max-width:100%;text-align:left;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5}
 .details {flex-wrap:wrap;row-gap:5px;margin-top:10px;font-size:13px;color:var(--dim)}
+.details .tag,#previewMeta {overflow-wrap:anywhere}
 .details .tag:not([hidden]) + time::before {content:"";border-left:1px solid var(--line);margin:0 13px}
 .state {display:inline-flex;align-items:center;gap:6px;background:#e4f7ec;color:#116e4a;padding:2px 9px;font-size:12px;font-weight:600;border-radius:7px;margin-right:13px}
 .state::before {content:"";width:6px;height:6px;background:#18a16c;border-radius:50%}
@@ -128,7 +129,7 @@ dialog h3 {font-size:16px;letter-spacing:0}
 dialog p,dialog small {color:var(--body);font-size:14px;line-height:1.75;overflow-wrap:anywhere;margin:10px 0 15px}
 dialog small {display:block;color:var(--dim);font-size:13px}
 dialog label {font-size:14px;display:block;color:var(--body);margin-top:14px;font-weight:550;min-width:0}
-dialog input,dialog textarea {display:block;width:100%;border-radius:10px;background:var(--field);border:1px solid var(--line);color:var(--ink);padding:10px 12px;margin-top:6px;min-height:44px;font-size:15px;font-weight:400}
+dialog input,dialog textarea,dialog select {display:block;width:100%;border-radius:10px;background:var(--field);border:1px solid var(--line);color:var(--ink);padding:10px 12px;margin-top:6px;min-height:44px;font-size:15px;font-weight:400}
 dialog textarea {resize:vertical}
 dialog input:read-only {background:var(--soft);color:var(--dim)}
 #chooseCover {margin-top:4px;color:var(--accent)}
@@ -136,6 +137,12 @@ dialog input:read-only {background:var(--soft);color:var(--dim)}
 @media(prefers-color-scheme:dark) { .github {border-color:#56657e;background:#273249} }
 .or {gap:16px;color:var(--dim);font-size:13px;margin:21px 0}
 .or::before,.or::after {content:"";height:1px;flex:1;background:var(--line)}
+#metadata {width:min(580px,94vw)}
+#metadata[open] {display:flex;flex-direction:column}
+#metadata .dialog-head {margin-bottom:10px}
+.settings-fields {overflow-y:auto;min-height:130px;scroll-padding:12px;margin-inline:-8px;padding:4px 8px 10px;border-bottom:1px solid var(--line)}
+.settings-fields>label:first-child {margin-top:0}
+#confirmText {margin-bottom:0}
 .pair {display:grid;grid-template-columns:1fr 1.15fr;gap:13px}
 .dialog-actions {gap:10px;justify-content:flex-end;margin-top:12px}
 .error {color:#c13142;background:#fff0f2;padding:8px 12px;border-radius:9px}
@@ -179,7 +186,7 @@ dialog input:read-only {background:var(--soft);color:var(--dim)}
   .heading .main {font-size:14px;min-height:42px;padding-inline:16px}
   .filters {flex-direction:column-reverse;gap:12px;align-items:stretch;margin:23px 0 11px}
   .finder {width:100%}
-  .finder input,dialog input,dialog textarea {font-size:16px}
+  .finder input,dialog input,dialog textarea,dialog select {font-size:16px}
   .tabs {justify-content:flex-start;gap:22px}
   .tabs button {font-size:14px;gap:5px}
   .posts {border-radius:16px}
@@ -219,7 +226,11 @@ dialog input:read-only {background:var(--soft);color:var(--dim)}
   .row {gap:6px;padding-inline:10px}
   .thumb {width:62px}
   .tabs {gap:14px}
-  .pair {display:block}
+  .pair {gap:8px;grid-template-columns:1fr 1fr}
+  #metadata input,#metadata select {padding-inline:7px;min-width:0}
+}
+@media(max-width:365px) {
+  .pair:has(#date) {display:block}
 }
 @media(max-width:355px) {
   #entry .visit {display:inline-flex}

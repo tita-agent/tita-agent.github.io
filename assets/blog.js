@@ -31,7 +31,8 @@ function showMatches() {
   const words = query.value.toLowerCase().trim().split(/\s+/);
   const links = [];
   for (const item of articles) {
-    const content = (item.title + ' ' + item.text).toLowerCase();
+    const content = [item.title, item.category, item.kind, item.status, item.series,
+      ...(item.tags || [item.tag]).map(tag => '#' + tag), item.text].join(' ').toLowerCase();
     if (!words.every(word => content.includes(word))) continue;
     const link = document.createElement('a');
     link.href = item.path;
