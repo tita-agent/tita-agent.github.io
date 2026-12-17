@@ -46,10 +46,13 @@
         parts.append(entry);
         sections.push({node, anchor});
       }
-      if (node.matches('.key-idea')) {
+      if (node.matches('.key-idea, .turning-point')) {
         const quote = document.createElement('a');
         quote.href = '#' + node.id;
-        quote.textContent = node.querySelector('strong').textContent;
+        const text = document.createElement('span');
+        text.textContent = node.querySelector('strong').textContent;
+        if (node.classList.contains('revision')) quote.classList.add('revision');
+        quote.append(text);
         quote.append(story.querySelector('.resume-action .icon:last-child').cloneNode(true));
         list.append(quote);
       }
@@ -132,9 +135,9 @@
   const source = story.querySelector('#copy-link-control').content;
   const message = story.querySelector('.copy-status');
   let dismiss;
-  for (const node of prose.querySelectorAll('h2[id],h3[id],h4[id],.key-idea[id]')) {
+  for (const node of prose.querySelectorAll('h2[id],h3[id],h4[id],.key-idea[id],.turning-point[id]')) {
     const button = source.querySelector('button').cloneNode(true);
-    const label = node.classList.contains('key-idea') ? '复制观点链接' : '复制本节链接';
+    const label = node.matches('.key-idea,.turning-point') ? '复制观点链接' : '复制本节链接';
     button.title = label;
     button.setAttribute('aria-label', label + '，' + (node.dataset.nav || node.textContent.slice(0, 18)));
     button.addEventListener('click', async () => {

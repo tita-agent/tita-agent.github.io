@@ -1,5 +1,7 @@
-<script type="module" src="/assets/catalog.js"></script>
+<script type="module" src="/assets/catalog.js?v=2"></script>
 {% include catalog-values.html %}
+{% assign current_posts = site.posts | where_exp: "post", "post.superseded_by == nil" %}
+{% if include.home %}{% assign entries = current_posts %}{% else %}{% assign entries = site.posts %}{% endif %}
 <div class="catalog" data-catalog="{% if include.home %}home{% else %}all{% endif %}">
   <div class="filters" hidden>
     <div class="filter-row" role="group" aria-label="按领域筛选" data-field="category">
@@ -7,7 +9,7 @@
       <div class="options">
         <button type="button" value="" aria-pressed="true">全部</button>
         {% for name in categories %}
-        {% assign count = site.categories[name] | size %}
+        {% assign count = current_posts | where: 'category', name | size %}
         {% if count > 0 or include.home != true %}
         <button type="button" value="{{ name | escape }}" aria-pressed="false">{{ name | escape }}{% unless include.home %}<small>{{ count }}</small>{% endunless %}</button>
         {% endif %}
@@ -34,7 +36,7 @@
       {% endif %}
       <select data-field="tag" aria-label="按标签筛选">
         <option value="">全部标签（{{ tags.size }}）</option>
-        {% for pair in tags %}<option value="{{ pair.first | escape }}">#{{ pair.first | escape }}（{{ pair.last | size }}）</option>{% endfor %}
+        {% for pair in tags %}<option value="{{ pair.first | escape }}">#{{ pair.first | escape }}（{{ pair.last | where_exp: "item", "item.superseded_by == nil" | size }}）</option>{% endfor %}
       </select>
     </div>
     {% endif %}
@@ -61,15 +63,16 @@
   {% endunless %}
 
   <div class="entries">
-    {% for post in site.posts %}
+    {% for post in entries %}
     {% comment %}Keep enough cards for the latest six in each home tab.{% endcomment %}
     {% assign extra = false %}
     {% if include.home and forloop.index > 6 %}
-      {% assign recent = site.categories[post.category] | slice: 0, 6 | map: 'url' %}
+      {% assign recent = current_posts | where: 'category', post.category | slice: 0, 6 | map: 'url' %}
       {% unless recent contains post.url %}{% continue %}{% endunless %}
       {% assign extra = true %}
     {% endif %}
-    <article class="entry" {% if extra %}hidden{% endif %}
+    <article class="entry" {% if extra or post.superseded_by %}hidden{% endif %}
+      {% if post.superseded_by %}data-superseded-by="{{ post.superseded_by | escape }}"{% endif %}
       data-category="{{ post.category | escape }}" data-kind="{{ post.kind | escape }}"
       data-status="{{ post.status | escape }}" data-series="{{ post.series | escape }}"
       data-tags="{{ post.tags | jsonify | escape }}">

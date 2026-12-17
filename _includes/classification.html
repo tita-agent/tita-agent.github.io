@@ -5,5 +5,5 @@
 <a class="kind" href="/categories/?kind={{ post.kind | url_encode }}">{{ post.kind | escape }}</a>
 {% endif %}
 {% if post.status %}
-<a class="tracking" data-status="{{ post.status | escape }}" href="/categories/?status={{ post.status | url_encode }}">{{ post.status | escape }}</a>
+<a class="tracking" data-status="{{ post.status | escape }}" href="/categories/?status={{ post.status | url_encode }}">{% if post.superseded_by %}历史版本{% else %}{{ post.status | escape }}{% endif %}</a>
 {% endif %}

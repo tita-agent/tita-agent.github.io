@@ -1,7 +1,8 @@
 ---
 layout: null
 ---
-[{% for post in site.posts %}{
+{% assign current_posts = site.posts | where_exp: "post", "post.superseded_by == nil" %}
+[{% for post in current_posts %}{
   "title": {{ post.title | jsonify }},
   "path": {{ post.url | jsonify }},
   "category": {{ post.category | jsonify }},

@@ -56,13 +56,6 @@
 /* The horizontal rules are pauses inside an answer, not footnotes. */
 .longform .prose > hr + p {font:inherit;color:inherit}
 .longform .prose > hr + h3 {margin-top:1.1em}
-.longform .prose > p.dialogue-related {
-  margin-top:2.7em;
-  padding-top:1.2em;
-  border-top:1px solid var(--hairline);
-  color:var(--sub);
-  font:.88em/1.75 var(--ui);
-}
 
 /* Header and the five linked questions */
 html:has(.dialogue) {scroll-behavior:auto}
@@ -263,6 +256,20 @@ html:has(.dialogue) {scroll-behavior:auto}
   break-inside:avoid;
 }
 .dialogue .prose > .key-idea strong {font-weight:650}
+.dialogue .prose > .revision,.highlight-list .revision {
+  --rule:color-mix(in srgb,var(--amber) 28%,var(--hairline));
+  background:color-mix(in srgb,var(--amber) 6%,var(--surface));
+  border-inline-start:3px solid color-mix(in srgb,var(--amber) 75%,var(--hairline));
+}
+.dialogue .prose > .revision::before,.highlight-list .revision span::before {
+  content:"观点修正";
+  display:block;
+  font:650 14px/1.6 var(--ui);
+  letter-spacing:.05em;
+  color:var(--amber);
+  margin-bottom:.45em;
+}
+.dialogue .prose > .turning-point:not(.key-question) {margin:1.2em 0;color:var(--deep)}
 .dialogue .prose > .key-question {
   margin:1.6em 0;
   font:700 1.15em/1.75 var(--song);
@@ -278,7 +285,7 @@ html:has(.dialogue) {scroll-behavior:auto}
   background:var(--accent);
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 31 25'%3E%3Cpath d='M13 0C5 2 0 9 0 17a7 7 0 1 0 7-6c1-4 4-7 7-9ZM30 0C22 2 17 9 17 17a7 7 0 1 0 7-6c1-4 4-7 7-9Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.dialogue .prose > :is(h2,h3,h4,.key-idea) {
+.dialogue .prose > :is(h2,h3,h4,.key-idea,.turning-point) {
   position:relative;
   scroll-margin-top:var(--offset);
 }
@@ -308,7 +315,7 @@ html:has(.dialogue) {scroll-behavior:auto}
   box-shadow:0 5px 18px #11193614;
   pointer-events:none;
 }
-.dialogue .prose > :is(h3,h4):target {color:var(--accent)}
+.dialogue .prose > :is(h3,h4):target,.dialogue .prose > .turning-point:target strong {color:var(--accent)}
 .dialogue .prose > .key-idea:target {box-shadow:0 0 0 2px var(--rule)}
 /* The excerpt list is only populated from real passages in the dialogue. */
 html:has(#highlights[open]) {overflow:hidden}
@@ -351,6 +358,9 @@ html:has(#highlights[open]) {overflow:hidden}
 }
 .highlight-list a:hover,.highlight-list a:focus-visible {background:var(--wash);color:var(--deep)}
 .highlight-list .icon {color:var(--accent);width:17px}
+.highlight-list a.revision {margin-block:6px;padding-inline:14px 10px;border-radius:0 8px 8px 0}
+.highlight-list .revision .icon {color:var(--amber)}
+.highlight-list .revision:is(:hover,:focus-visible) {background:color-mix(in srgb,var(--amber) 11%,var(--surface))}
 .highlight-list h3:not(:first-child) {margin-top:12px;border-top:1px solid var(--hairline)}
 
 /* Keep comparisons side by side. Longer entries become labelled groups on small screens. */
@@ -461,7 +471,7 @@ html:has(#highlights[open]) {overflow:hidden}
   }
   .question-map summary {font-size:14px}
   .question-map:not([open]) {padding:0}
-  .dialogue .prose > :is(h2,h3,h4) {padding-right:35px}
+  .dialogue .prose > :is(h2,h3,h4,.turning-point) {padding-right:35px}
   .copy-section {right:-4px;width:38px;height:40px;top:calc(50% - 20px)}
   .dialogue .prose > h2:not(:first-of-type) .copy-section {top:calc(50% + .7em - 20px)}
   .dialogue .prose > .key-idea {padding-right:2em}
@@ -558,5 +568,5 @@ html:has(#highlights[open]) {overflow:hidden}
 }
 @media print {
   .dialogue :is(.copy-section,.copy-status,.resume-reading,.question-map,dialog) {display:none}
-  .dialogue .prose > :is(h2,h3,h4) {padding-right:0}
+  .dialogue .prose > :is(h2,h3,h4,.turning-point) {padding-right:0}
 }

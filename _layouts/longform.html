@@ -5,11 +5,17 @@ layout: default
 <script defer src="/assets/jepa/reader/reader.js"></script>
 {% if page.dialogue_map %}
 <link rel="stylesheet" href="/assets/ai-and-bargaining-power/article.css">
-<link rel="stylesheet" href="/assets/ai-and-bargaining-power/dialogue.css?v=2">
-<script defer src="/assets/ai-and-bargaining-power/dialogue.js"></script>
+<link rel="stylesheet" href="/assets/ai-and-bargaining-power/dialogue.css?v=3">
+<script defer src="/assets/ai-and-bargaining-power/dialogue.js?v=3"></script>
 {% endif %}
 <article class="longform{% if page.dialogue_map %} dialogue{% endif %}" id="story">
   <div class="read-progress" aria-hidden="true"></div>
+  {% if page.superseded_by %}
+  <aside class="version-notice" aria-label="历史版本">
+    <span>这篇分析版已归档，原文保留在此。</span>
+    <a href="{{ page.superseded_by | escape }}">阅读最新版（五轮对话）<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </aside>
+  {% endif %}
   <header class="story-head">
     {% assign post = page %}
     <div class="story-intro">
@@ -46,13 +52,20 @@ layout: default
       <ol id="contents-links" role="list">
         {% comment %}Use the rendered headings, including the timeline, as the single source of section titles.{% endcomment %}
         {% assign sections = content | split: '<h2 id="' %}
+        {% assign read_chars = 0 %}
+        {% assign elapsed = 0 %}
         {% for section in sections offset:1 %}
         {% assign anchor = section | split: '"' | first %}
         {% assign heading = section | split: '</h2>' | first | prepend: '<h2 id="' | strip_html | strip %}
         <li>
           <a href="#{{ anchor | escape }}"><span aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ heading | escape_once }}</a>
           {% if page.dialogue_map %}
-          <small class="chapter-time">{{ section | prepend: '<h2 id="' | strip_html | strip | size | plus: 200 | divided_by: 400 | at_least: 1 }} 分钟</small>
+          {% comment %}Round at chapter boundaries so the parts add up to the full reading time.{% endcomment %}
+          {% assign chars = section | prepend: '<h2 id="' | strip_html | size %}
+          {% assign read_chars = read_chars | plus: chars %}
+          {% assign minutes = read_chars | plus: 399 | divided_by: 400 %}
+          <small class="chapter-time">{{ minutes | minus: elapsed | at_least: 1 }} 分钟</small>
+          {% assign elapsed = minutes %}
           {% endif %}
         </li>
         {% endfor %}

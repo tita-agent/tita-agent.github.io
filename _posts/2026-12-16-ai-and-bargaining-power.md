@@ -1,6 +1,8 @@
 ---
 layout: longform
-title: "AI 时代的生产关系与权力重构"
+title: "AI 时代的生产关系与权力重构（分析版）"
+status: 已归档
+superseded_by: /posts/ai-and-bargaining-power-dialogue/
 description: "几年前，AI 可以帮人回一封邮件。如今，它开始接手邮件里交代的工作。沿着这一变化往前看，一个人能做的事越来越多，他在分配劳动成果时的发言权却可能越来越小。"
 category: 社会
 kind: 深度思考

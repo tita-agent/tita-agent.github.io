@@ -9,7 +9,7 @@ permalink: /archive/
   {% for group in groups %}
   <h2>{{ group.name }}</h2>
   {% for post in group.items %}
-  <article class="item">
+  <article class="item"{% if post.superseded_by %} data-superseded-by="{{ post.superseded_by | escape }}"{% endif %}>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
     <div>
       <h3><a class="entry-link" href="{{ post.url | escape }}">{{ post.title | escape }}</a></h3>

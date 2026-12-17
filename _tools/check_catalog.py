@@ -11,7 +11,9 @@ def verify(browser, base='http://127.0.0.1:4000'):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     posts = page.request.get('/search.json').json()
-    ElementTree.fromstring(page.request.get('/feed.xml').body())
+    feed = ElementTree.fromstring(page.request.get('/feed.xml').body())
+    paths = [post['path'] for post in posts]
+    assert [urlsplit(el.text).path for el in feed.findall('./channel/item/link')] == paths[:20]
 
     def check_cards(expected):
         cards = page.locator('.entry:visible .entry-link')
@@ -64,9 +66,22 @@ def verify(browser, base='http://127.0.0.1:4000'):
     expect(page.locator('#results')).to_contain_text(post['title'])
     page.keyboard.press('Escape')
     page.goto('/archive/')
-    expect(page.locator('.item .entry-link')).to_have_count(len(posts))
+    current = page.locator('.item:not([data-superseded-by]) .entry-link')
+    assert current.evaluate_all('links => links.map(link => link.pathname)') == paths
+    historical = page.locator('.item[data-superseded-by]').evaluate_all("""items => items.map(item => ({
+      path: item.querySelector('.entry-link').pathname,
+      current: item.dataset.supersededBy,
+      filter: item.querySelector('.tracking').href
+    }))""")
     page.locator('.item a[rel=tag]').first.click()
     expect(page.locator('.catalog-bar .clear')).to_be_visible()
+    for version in historical:
+        assert version['path'] not in paths and version['current'] in paths
+        page.goto(version['filter'])
+        link = page.locator('.entry-link[href="' + version['path'] + '"]')
+        expect(link).to_be_visible()
+        link.click()
+        expect(page.locator('.version-notice a')).to_have_attribute('href', version['current'])
     assert not errors, errors
     page.close()
     static = browser.new_page(base_url=base, java_script_enabled=False)

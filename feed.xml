@@ -9,7 +9,8 @@ layout: null
 <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
 <description>{{ site.description | xml_escape }}</description>
 <language>zh-CN</language>
-{% for post in site.posts limit:20 %}
+{% assign current_posts = site.posts | where_exp: "post", "post.superseded_by == nil" %}
+{% for post in current_posts limit:20 %}
 <item>
 <title>{{ post.title | xml_escape }}</title>
 <link>{{ post.url | absolute_url | xml_escape }}</link>

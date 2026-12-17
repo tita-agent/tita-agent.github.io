@@ -22,7 +22,9 @@ function showSelection() {
   const filters = [...active];
   let count = 0;
   for (const {card, tags} of entries) {
-    const matches = filters.every(([key, value]) =>
+    // Historical versions are only shown when their status was explicitly selected.
+    const listed = !card.dataset.supersededBy || active.get('status') === card.dataset.status;
+    const matches = listed && filters.every(([key, value]) =>
       key === 'tag' ? tags.includes(value) : card.dataset[key] === value);
     card.hidden = !matches || (home && count >= 6);
     if (!card.hidden) count++;

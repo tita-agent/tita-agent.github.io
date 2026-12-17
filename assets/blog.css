@@ -218,6 +218,15 @@ html:has(dialog[open]){overflow:hidden}
 .longform .story-path{flex-wrap:wrap;row-gap:8px;overflow-wrap:anywhere}
 .longform .story-path .badge{color:var(--accent);font-weight:600}
 .longform .story-intro>.topics{grid-column:1/-1}
+.version-notice{
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;
+  gap:6px 18px;margin:22px 0 0;padding:12px 18px;
+  color:var(--text);font-size:14px;line-height:1.7;
+  background:var(--wash);border:1px solid var(--hairline);border-radius:12px
+}
+.version-notice a{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600}
+.version-notice a:hover{text-decoration:underline;text-underline-offset:4px}
+.version-notice .icon{width:17px}
 .lesson-heading .topics{margin-top:6px}
 .updates{color:var(--muted);margin:24px 0;font-size:14px}
 .updates summary{cursor:pointer;color:var(--accent);font-weight:600}
