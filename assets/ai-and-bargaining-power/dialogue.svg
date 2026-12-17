@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <title>金钥匙与 AI 芯片的对话</title>
+  <defs>
+    <radialGradient id="paper" cx=".48" cy=".5" r=".77">
+      <stop stop-color="#fbfdff"/><stop offset="1" stop-color="#c8daff"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle r="2.4" cx="8" cy="8" fill="#5376d1" opacity=".23"/>
+    </pattern>
+    <linearGradient id="ink" x2=".3" y2=".9">
+      <stop stop-color="#7fa7ff"/><stop offset=".56" stop-color="#5179fc"/><stop offset="1" stop-color="#3756df"/>
+    </linearGradient>
+    <linearGradient id="white" x2=".3" y2=".9">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#f1f6ff"/><stop offset="1" stop-color="#dfeaff"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".36" y2="1">
+      <stop stop-color="#fff3a0"/><stop offset=".5" stop-color="#ffd051"/><stop offset="1" stop-color="#ffac31"/>
+    </linearGradient>
+    <path id="ask" d="M287 115h281q80 0 80 80v138q0 80-80 80H416l-106 79 12-79h-35q-80 0-80-80V195q0-80 80-80Z"/>
+    <path id="answer" d="M630 240h280q80 0 80 80v130q0 80-80 80h-34l15 76-106-76H630q-80 0-80-80V320q0-80 80-80Z"/>
+    <path id="key" fill-rule="evenodd" d="M-75 0A75 75 0 0 1 70-27h146l22 22v58h-40V26h-37v27h-39V26H70A75 75 0 0 1-75 0Zm38 0a23 23 0 1 0 46 0 23 23 0 1 0-46 0Z"/>
+    <path id="star" d="M0-31Q4-5 27 0Q4 5 0 31Q-4 5-27 0Q-4-5 0-31Z"/>
+  </defs>
+  <rect width="1200" height="680" fill="url(#paper)"/>
+  <rect width="1200" height="680" fill="url(#dots)"/>
+  <g id="dialogue" stroke="#172850" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M220 204C38 389 319 599 658 565M595 140Q853 70 987 280" stroke="#7393ee" stroke-width="6" stroke-dasharray="12 18"/>
+    <ellipse cx="572" cy="571" rx="213" ry="19" fill="#5479dc" stroke="none" opacity=".17"/>
+    <g transform="rotate(-5 430 270)">
+      <use href="#ask" y="18" x="5" fill="#93aff8"/>
+      <use href="#ask" fill="url(#white)"/>
+      <path d="M231 199q0-60 59-60h91" stroke="#ccdcff" stroke-width="8"/>
+      <g transform="translate(347 292) rotate(-24)">
+        <use href="#key" y="12" fill="#e88c2d"/>
+        <use href="#key" fill="url(#gold)"/>
+        <path d="M-49-29A57 57 0 0 1 36-45M84-11h121" stroke="#fff9d0" stroke-width="9"/>
+      </g>
+    </g>
+    <g transform="rotate(5 770 390)">
+      <use href="#answer" x="6" y="17" fill="#243795"/>
+      <use href="#answer" fill="url(#ink)"/>
+      <path d="M572 319q0-57 62-57h72m20 0h19" stroke="#9acaff" stroke-width="8"/>
+      <g transform="translate(770 380)">
+        <path d="M-57-98V98M-19-98V98M19-98V98M57-98V98M-117-42h234m-234 42h234m-234 42h234" stroke-width="16"/>
+        <path d="M-57-98V98M-19-98V98M19-98V98M57-98V98M-117-42h234m-234 42h234m-234 42h234" stroke="#ffc43f" stroke-width="6"/>
+        <rect x="-94" y="-70" width="188" height="154" rx="35" fill="#a0c0ff"/>
+        <rect x="-94" y="-78" width="188" height="154" rx="35" fill="url(#white)"/>
+        <rect x="-73" y="-57" width="146" height="112" rx="25" fill="#1a315f" stroke-width="6"/>
+        <path d="M-33-21v15M33-21v15M-18 18q18 19 36 0" stroke="#8effe2" stroke-width="12"/>
+      </g>
+    </g>
+    <g stroke-width="6">
+      <use href="#star" x="168" y="172" fill="#6488ff"/>
+      <use href="#star" transform="translate(868 139) scale(1.24)" fill="#ffcc43"/>
+      <use href="#star" x="462" y="505" fill="#ffd255"/>
+      <use href="#star" transform="translate(1044 439) scale(.78)" fill="#6488ff"/>
+      <path d="M246 496h24m-12-12v24m458-324h20m-10-10v20m290 87h20m-10-10v20" stroke="#7491cf"/>
+    </g>
+  </g>
+</svg>
